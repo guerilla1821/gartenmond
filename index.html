@@ -25,7 +25,7 @@ html,body{margin:0}
   --moon-lit:#EDE3BC; --moon-dark:#2C362F; --halo:rgba(237,227,188,.0);
   --el-B:#954F74; --el-L:#3B7547; --el-F:#A8731C; --el-W:#7A5636;
   --t-schnitt:#8A4C6E; --t-duengen:#7F7418; --t-pflanzen:#7A5636; --t-schutz:#4A6884; --t-pflege:#3B7547; --t-ernte:#A8731C;
-  --danger:#A3392F; --warn:#9A6A12;
+  --danger:#A3392F; --warn:#9A6A12; --water:#3D6F92;
   --f-display:"Young Serif", "Iowan Old Style", Georgia, serif;
   --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r:14px; --r-sm:9px;
@@ -37,7 +37,7 @@ html,body{margin:0}
   --moon-lit:#F1E8C6; --moon-dark:#252E27;
   --el-B:#D59BBA; --el-L:#86C08E; --el-F:#E0B262; --el-W:#C69C74;
   --t-schnitt:#D59BBA; --t-duengen:#CFC26A; --t-pflanzen:#C69C74; --t-schutz:#93B2CF; --t-pflege:#86C08E; --t-ernte:#E0B262;
-  --danger:#E6877C; --warn:#E1B45E;
+  --danger:#E6877C; --warn:#E1B45E; --water:#8DBBDA;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6);
   color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -46,7 +46,7 @@ html,body{margin:0}
   --moon-lit:#F1E8C6; --moon-dark:#252E27;
   --el-B:#D59BBA; --el-L:#86C08E; --el-F:#E0B262; --el-W:#C69C74;
   --t-schnitt:#D59BBA; --t-duengen:#CFC26A; --t-pflanzen:#C69C74; --t-schutz:#93B2CF; --t-pflege:#86C08E; --t-ernte:#E0B262;
-  --danger:#E6877C; --warn:#E1B45E;
+  --danger:#E6877C; --warn:#E1B45E; --water:#8DBBDA;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6);
   color-scheme:dark}
 
@@ -278,15 +278,70 @@ details.donebox summary{cursor:pointer;color:var(--muted);font-weight:600;font-s
 
 /* Navigation unten */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in oklab,var(--surface) 92%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px))}
-.bottomnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);padding:4px 8px;border-radius:10px;min-width:56px}
+.bottomnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);padding:4px 2px;border-radius:10px;min-width:0;flex:1}
 .bottomnav button svg{width:22px;height:22px}
 .bottomnav button[aria-current="page"]{color:var(--accent)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom, 0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:60;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
 .banner{background:var(--bloom-soft);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:12px}
+
+/* Gießplan */
+.wx{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:12px;margin-bottom:6px}
+.wx-top{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:flex-end}
+.wx-big{font-family:var(--f-display);font-size:30px;line-height:1.1}
+.wx-facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--muted)}
+.wx-facts b{color:var(--ink);font-weight:700}
+.wx-bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;align-items:end;height:84px}
+.wxb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;font-size:10.5px;color:var(--muted);min-width:0}
+.wxb i{display:block;width:100%;max-width:20px;border-radius:4px 4px 1px 1px;background:var(--water)}
+.wxb.fc i{opacity:.4}
+.wxb b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wxb.today b{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.wxb span{min-height:13px}
+.wx-legend{font-size:11.5px}
+.wsec{margin-top:18px}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.wcard.s-due{border-color:color-mix(in oklab,var(--water) 60%,var(--line));box-shadow:var(--shadow)}
+.wcard.s-done,.wcard.s-winter{background:color-mix(in oklab,var(--surface) 60%,var(--bg))}
+.whead{display:flex;gap:10px;align-items:flex-start}
+.whead .zdot{width:12px;height:12px;border-radius:50%;background:var(--zc);margin-top:5px;flex:none}
+.whead h3{font-size:19px}
+.wpill{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--surface-2);color:var(--muted);flex:none}
+.p-due{background:var(--water);color:var(--surface)}
+.p-wait{background:color-mix(in oklab,var(--warn) 18%,transparent);color:var(--warn)}
+.p-soon{background:color-mix(in oklab,var(--water) 16%,transparent);color:var(--water)}
+.p-done{background:var(--accent-soft);color:var(--accent)}
+.wlevel{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.wlevel i{display:block;height:100%;background:var(--water);border-radius:3px}
+.wmeta{font-size:13px;color:var(--muted)}
+.wnote{font-size:13.5px;max-width:60ch}
+.wact{display:flex;gap:8px;flex-wrap:wrap}
+.btn.water{background:var(--water);border-color:var(--water);color:var(--surface)}
+.btn svg{flex:none}
+.wcard details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)}
+.wcard details ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.wcard details li+li{margin-top:5px}
+.chip.fert{background:color-mix(in oklab,var(--t-duengen) 16%,transparent);color:var(--t-duengen);border-color:transparent}
+.chip.due-link{cursor:pointer;background:var(--water);color:var(--surface);border-color:transparent}
+.allgood{display:flex;gap:8px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.whoami{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.pbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.pbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.hcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.hcard h3{font-size:19px}
+.hcard p{margin:0;font-size:14px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.on{color:var(--accent)}.status.on::before{background:var(--accent)}
+.inline-form{display:flex;gap:8px}
+.inline-form input{flex:1}
 @media (prefers-reduced-motion:no-preference){.task,.zone,.pc{transition:border-color .15s, box-shadow .15s}.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="core.js"></script>
 </head>
 <body>
 
@@ -385,6 +440,7 @@ const TT={
   pflege:{l:"Pflege",c:"--t-pflege",i:"pflege",max:1.5},
   ernte:{l:"Ernte",c:"--t-ernte",i:"ernte",max:3},
   aussaat:{l:"Säen",c:"--t-ernte",i:"pflanzen",max:3},
+  umtopfen:{l:"Umtopfen",c:"--t-pflanzen",i:"pflanzen",max:3.5},
 };
 const icon=(n,s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.pflege}</svg>`;
 function scoreDay(type,m,el){
@@ -392,7 +448,7 @@ function scoreDay(type,m,el){
   switch(type){
     case "schnitt": add(m.waning,2,"abnehmender Mond"); add(m.desc,1,"absteigend"); add(m.el===el,1,EL[el].n); if(m.event==="Vollmond"||m.event==="Neumond"){s-=1;} break;
     case "duengen": add(m.waning,2,"abnehmender Mond"); add(m.el===el,1,EL[el].n); break;
-    case "pflanzen": case "auspflanzen": case "teilen": add(m.desc,2,"absteigender Mond (Pflanzzeit)"); add(m.waning,.5,"abnehmend"); add(m.el===el,1,EL[el].n); break;
+    case "pflanzen": case "auspflanzen": case "teilen": case "umtopfen": add(m.desc,2,"absteigender Mond (Pflanzzeit)"); add(m.waning,.5,"abnehmend"); add(m.el===el,1,EL[el].n); break;
     case "schutz": case "pflege": add(m.waning,1,"abnehmender Mond"); add(m.desc,.5,"absteigend"); break;
     case "ernte": add(m.asc,2,"aufsteigender Mond"); add(m.el===el,1,EL[el].n); break;
     case "aussaat": add(m.waxing,1,"zunehmender Mond"); add(m.asc,1,"aufsteigend"); add(m.el===el,1,EL[el].n); break;
@@ -407,612 +463,9 @@ function goodFor(m){
 }
 
 /* ---------- Pflanzenkatalog ---------- */
-const CATS=["Rosen","Sträucher","Hecken","Stauden","Gräser","Zwiebeln & Knollen","Sommerblumen","Kübelpflanzen","Kletterpflanzen","Kräuter","Obst","Bäume","Rasen"];
-const P=(id,n,b,c,e,l,w,h,d,t)=>({id,n,b,c,e,l,w,h,d,t});
-const CATALOG=[
-P("edelrose","Edelrose / Beetrose","Rosa × hybrida","Rosen","B","Sonne",2,"winterhart, Veredelung schützen","Öfterblühend, braucht tiefgründigen, humosen Boden und einen luftigen Platz, damit das Laub schnell abtrocknet (beugt Sternrußtau vor). Nie dorthin pflanzen, wo zuvor Rosen standen.",[
- ["schnitt","03-15","04-25","Wenn die Forsythie blüht: auf 3–5 kräftige Triebe mit je 3–5 Augen kürzen. Schräg schneiden, 5 mm über einem nach außen zeigenden Auge. Totes und nach innen wachsendes Holz ganz entfernen."],
- ["duengen","03-25","04-30","Organischen Rosendünger streuen (ca. 60–80 g/m²) und flach einharken, danach gießen."],
- ["pflege","06-01","09-15","Verblühtes laufend bis zum ersten voll ausgebildeten, fünfteiligen Blatt abschneiden. Das bringt die Nachblüte."],
- ["duengen","06-15","07-05","Zweite Gabe nach der ersten Blüte. Ab Mitte Juli keinen Stickstoff mehr, damit die Triebe vor dem Winter ausreifen."],
- ["pflanzen","10-15","11-20","Wurzelnackte Rosen 24 h wässern, Wurzeln leicht einkürzen, Veredelungsstelle 5 cm unter die Erde setzen und kräftig einschlämmen."],
- ["schutz","11-05","12-05","Veredelungsstelle 15–20 cm hoch mit Erde oder Kompost anhäufeln, Tannenreisig darüberlegen. Im April wieder abtragen."]]),
-P("strauchrose","Strauchrose / Englische Rose","Rosa (Strauchrosen)","Rosen","B","Sonne",2,"winterhart","Locker wachsend, 1–2 m hoch, oft duftend. Verträgt etwas mehr Schatten als Edelrosen, blüht aber in voller Sonne am reichsten.",[
- ["schnitt","03-15","04-25","Zur Forsythienblüte alle Triebe um etwa ein Drittel einkürzen. Alle 2–3 Jahre 1–2 der ältesten Triebe bodennah herausnehmen."],
- ["duengen","03-25","04-30","Rosendünger oder gut verrotteten Mist um die Pflanze verteilen und einarbeiten."],
- ["pflege","06-10","09-15","Verblühte Blütenbüschel abschneiden. Bei Hagebuttensorten im Herbst stehen lassen."],
- ["duengen","06-20","07-10","Nach der Hauptblüte nachdüngen, danach nicht mehr."],
- ["schutz","11-05","12-05","Basis anhäufeln, in rauen Lagen Reisig in die Triebe stecken."]]),
-P("kletterrose","Kletterrose (öfterblühend)","Rosa (Climber)","Rosen","B","Sonne",2,"winterhart","Bildet steife, lange Triebe für Rankgitter, Bögen und Wände. Waagrecht gezogene Triebe blühen deutlich reicher.",[
- ["schnitt","03-15","04-20","Seitentriebe auf 2–5 Augen kürzen. Lange Haupttriebe möglichst waagrecht oder bogig anbinden. Alle paar Jahre einen alten Haupttrieb ersetzen."],
- ["duengen","03-25","04-30","Rosendünger geben und einarbeiten."],
- ["pflege","06-15","09-15","Verblühtes abschneiden, neue Triebe locker anbinden."],
- ["schutz","11-10","12-10","Basis anhäufeln. An sonnigen Wänden Schattiermatte gegen Wintersonne."]]),
-P("bodendeckerrose","Bodendeckerrose","Rosa (Kleinstrauchrosen)","Rosen","B","Sonne",1,"sehr robust","Pflegeleicht und flächig, für Böschungen und Beetränder. Robuste ADR-Sorten kommen fast ohne Pflanzenschutz aus.",[
- ["schnitt","03-15","04-25","Alle 2–3 Jahre mit der Heckenschere auf 20–30 cm einkürzen, Totholz entfernen."],
- ["duengen","03-25","04-30","Eine Gabe Rosendünger genügt."]]),
-P("bauernhortensie","Bauernhortensie","Hydrangea macrophylla","Sträucher","B","Halbschatten",3,"bedingt winterhart, Knospen frostempfindlich","Blüht am Vorjahrestrieb: Die Knospen für den Sommer sitzen schon im Herbst an den Triebspitzen. Braucht humosen, kalkarmen, stets feuchten Boden. Blaue Sorten bleiben nur in saurem Boden blau.",[
- ["schnitt","03-10","04-15","Nur alte Blütenstände bis zum ersten kräftigen Knospenpaar abschneiden und erfrorene oder sehr alte Triebe bodennah entfernen. Nicht stark kürzen, sonst fällt die Blüte aus."],
- ["duengen","04-01","07-31","Alle 3–4 Wochen Hortensien- oder Rhododendrondünger, ab August nicht mehr."],
- ["pflege","05-15","09-15","Bei Trockenheit morgens durchdringend gießen, möglichst Regenwasser (kalkarm)."],
- ["schutz","11-01","11-30","Verblühte Blütenstände über Winter stehen lassen, sie schützen die Knospen. Fuß mit Laub mulchen, bei Kahlfrost Vlies überlegen."]]),
-P("rispenhortensie","Rispenhortensie","Hydrangea paniculata","Sträucher","B","Sonne",2,"voll winterhart","Blüht am diesjährigen Trieb und verträgt daher kräftigen Rückschnitt. Sonniger als die Bauernhortensie, Blüten färben sich im Herbst oft rosa.",[
- ["schnitt","02-15","03-31","Alle Triebe des Vorjahres auf 2–3 Knospenpaare zurückschneiden, schwache Triebe ganz entfernen. Je kräftiger der Schnitt, desto größer die Blüten."],
- ["duengen","04-01","06-30","Im Frühjahr Kompost oder Hortensiendünger, im Juni ein zweites Mal."],
- ["pflege","06-01","08-31","Bei Hitze gründlich gießen, Mulchschicht hält den Boden feucht."]]),
-P("annabelle","Schneeballhortensie 'Annabelle'","Hydrangea arborescens","Sträucher","B","Halbschatten",3,"voll winterhart","Große weiße Ballblüten am neuen Holz. Neigt nach Regen zum Umkippen, eine Staudenstütze hilft.",[
- ["schnitt","02-15","03-31","Alle Triebe auf 20–30 cm über dem Boden zurückschneiden."],
- ["duengen","04-01","06-30","Kompost und Hortensiendünger, ab Juli nicht mehr."],
- ["pflege","05-01","05-31","Staudenring oder Stütze setzen, bevor die Triebe hoch sind."]]),
-P("forsythie","Forsythie","Forsythia × intermedia","Sträucher","B","Sonne",2,"voll winterhart","Frühjahrsblüher am Vorjahrestrieb. Ohne Schnitt verkahlt der Strauch von innen.",[
- ["schnitt","04-15","05-25","Direkt nach der Blüte 3–4 der ältesten Triebe bodennah entfernen (Auslichten). Nicht einkürzen, sonst entstehen Besen."]]),
-P("flieder","Flieder","Syringa vulgaris","Sträucher","B","Sonne",1,"voll winterhart","Duftender Frühsommerblüher, liebt kalkhaltigen Boden und volle Sonne. Bildet Wurzelausläufer.",[
- ["pflege","05-20","06-20","Verblühte Rispen ausbrechen, ohne die zwei neuen Knospen darunter zu verletzen."],
- ["schnitt","06-01","06-30","Nach der Blüte auslichten, Ausläufer am Boden abreißen statt abschneiden."],
- ["duengen","03-15","04-15","Kompost und etwas Kalk, falls der Boden sauer ist."]]),
-P("sommerflieder","Sommerflieder","Buddleja davidii","Sträucher","B","Sonne",1,"winterhart, Basis schützen","Schmetterlingsmagnet, blüht am neuen Holz. Gilt in der Schweiz als invasiv: Samen vor der Reife abschneiden. Sterile Sorten wählen.",[
- ["schnitt","03-10","04-10","Kräftig auf 30–50 cm über dem Boden zurückschneiden."],
- ["pflege","07-01","09-30","Verblühte Rispen sofort abschneiden. Verhindert Selbstaussaat und verlängert die Blüte."]]),
-P("lavendel","Lavendel","Lavandula angustifolia","Sträucher","B","Sonne",1,"winterhart bei trockenem Boden","Will Sonne, mageren und durchlässigen Boden und keine Staunässe. Kaum düngen. Nie ins alte, unbelaubte Holz schneiden, dort treibt er nicht mehr aus.",[
- ["schnitt","03-25","04-30","Um etwa zwei Drittel kürzen, aber immer einige beblätterte Triebabschnitte stehen lassen."],
- ["schnitt","07-15","08-15","Nach der Blüte um ein Drittel kürzen (Blütenstiele samt etwas Laub). Erhält die kompakte Form."],
- ["pflanzen","04-15","05-31","In durchlässigen Boden pflanzen, bei schwerem Boden Kies einarbeiten."],
- ["schutz","12-01","01-31","Nur bei Kahlfrost locker Reisig auflegen. Nässe schadet mehr als Kälte."]]),
-P("buchs","Buchsbaum","Buxus sempervirens","Hecken","L","Halbschatten",2,"voll winterhart","Klassiker für Einfassungen und Kugeln. Hauptschädling ist der Buchsbaumzünsler: Raupen fressen sich von innen nach außen.",[
- ["pflege","04-01","09-30","Wöchentlich ins Innere schauen: Gespinste, Kotkrümel, grüne Raupen mit schwarzen Punkten. Früh befallen: absammeln oder mit Bacillus-thuringiensis-Präparat behandeln."],
- ["schnitt","05-20","06-25","Formschnitt nach dem ersten Austrieb, bei bedecktem Himmel (Sonnenbrandgefahr an frischen Schnittflächen)."],
- ["schnitt","08-15","09-10","Leichter Korrekturschnitt, später nicht mehr."],
- ["duengen","04-01","05-15","Buchs- oder Langzeitdünger, bei gelben Blättern zusätzlich Bittersalz."]]),
-P("hainbuche","Hainbuchenhecke","Carpinus betulus","Hecken","L","Sonne",2,"voll winterhart","Sehr schnittverträgliche Laubhecke. Das braune Laub bleibt oft bis zum Frühjahr hängen und gibt Sichtschutz.",[
- ["schnitt","06-24","07-20","Hauptschnitt nach Johanni. Vorher auf brütende Vögel prüfen. Leicht trapezförmig schneiden, unten breiter als oben."],
- ["schnitt","08-20","09-20","Optionaler zweiter Formschnitt für exakte Kanten."],
- ["duengen","03-20","04-30","Hornspäne oder Kompost unter der Hecke verteilen."],
- ["pflanzen","10-15","11-30","Wurzelnackte Heckenpflanzen: 3–4 Stück pro Meter, nach dem Pflanzen um ein Drittel einkürzen."]]),
-P("liguster","Ligusterhecke","Ligustrum vulgare","Hecken","L","Sonne",2,"voll winterhart","Heimisch, halbimmergrün, sehr robust. Blüten sind bei Insekten beliebt.",[
- ["schnitt","06-20","07-15","Hauptschnitt nach dem ersten Austrieb, vorher Nester prüfen."],
- ["schnitt","08-20","09-15","Zweiter Schnitt für dichte Form."],
- ["duengen","03-20","04-30","Kompost oder organischer Volldünger."]]),
-P("thuja","Thujahecke","Thuja occidentalis","Hecken","L","Sonne",3,"voll winterhart","Immergrün und dicht, verträgt keinen Schnitt ins alte, braune Holz. Bei Trockenheit braune Stellen.",[
- ["schnitt","06-15","08-15","Nur im grünen Bereich schneiden, Spitze erst kappen, wenn die Endhöhe erreicht ist."],
- ["duengen","03-20","04-30","Koniferendünger mit Magnesium."],
- ["schutz","12-01","02-28","An frostfreien Tagen gießen, wenn der Winter trocken ist."]]),
-P("kirschlorbeer","Kirschlorbeer","Prunus laurocerasus","Hecken","L","Halbschatten",2,"winterhart","Immergrüne Hecke. Gilt in der Schweiz als invasiv: Fruchtstände entfernen, damit Vögel die Samen nicht verbreiten. Bei Neupflanzung lieber heimische Alternativen (z. B. Eibe, Liguster).",[
- ["schnitt","06-20","07-20","Nach dem Austrieb mit der Handheckenschere schneiden. Elektrische Scheren zerfetzen die großen Blätter."],
- ["pflege","07-01","08-31","Fruchtstände abschneiden, bevor sie schwarz werden."]]),
-P("rhododendron","Rhododendron","Rhododendron-Hybriden","Sträucher","B","Halbschatten",3,"winterhart","Braucht sauren, humosen Boden (pH 4,5–5,5) und Schutz vor Mittagssonne. Flache Wurzeln: nicht hacken, nur mulchen.",[
- ["pflege","05-20","06-25","Verblühte Dolden vorsichtig ausbrechen, die neuen Knospen darunter schonen."],
- ["duengen","03-20","04-30","Rhododendrondünger streuen, Rindenmulch erneuern."],
- ["duengen","06-01","06-30","Zweite, schwächere Gabe nach der Blüte."],
- ["schutz","12-01","02-28","Vor Wintersonne schützen, an frostfreien Tagen gießen (Frosttrocknis)."]]),
-P("faecherahorn","Fächerahorn","Acer palmatum","Sträucher","L","Halbschatten",2,"winterhart, junge Triebe spätfrostgefährdet","Langsam wachsend, wichtigste Pflege ist Zurückhaltung beim Schnitt. Kein praller Süd-Westwind.",[
- ["schnitt","07-15","08-31","Nur bei Bedarf: störende oder tote Zweige auf Astring entfernen. Im Frühjahr blutet er stark."],
- ["duengen","04-01","05-15","Wenig organischer Dünger genügt."],
- ["schutz","11-01","11-30","Im Kübel: Topf mit Jute und Vlies einpacken, auf Holzfüße stellen."]]),
-P("pfingstrose","Pfingstrose","Paeonia lactiflora","Stauden","B","Sonne",2,"voll winterhart","Langlebige Staude, wird mit den Jahren schöner. Verträgt Umsetzen schlecht und blüht nicht, wenn sie zu tief gepflanzt ist.",[
- ["duengen","03-15","04-15","Etwas Kompost um die Triebe, keinen Frischmist."],
- ["pflege","05-01","05-20","Staudenring setzen, bevor die schweren Blüten kommen."],
- ["pflege","06-10","07-10","Verblühtes abschneiden, Laub stehen lassen."],
- ["teilen","08-25","09-30","Nur bei Bedarf alle 8–10 Jahre: teilen, Augen max. 3–5 cm unter die Erde."],
- ["schnitt","10-15","11-30","Laub bodennah abschneiden und entsorgen (nicht kompostieren), beugt Grauschimmel vor."]]),
-P("rittersporn","Rittersporn","Delphinium elatum","Stauden","B","Sonne",2,"voll winterhart","Hohe Blütenkerzen in Blau. Starkzehrer und Schneckenliebling.",[
- ["duengen","04-01","05-15","Kompost und organischen Volldünger, im Mai nochmals."],
- ["pflege","04-01","06-15","Schnecken kontrollieren, Austrieb ist besonders gefährdet."],
- ["schnitt","06-25","07-20","Nach der ersten Blüte handbreit über dem Boden abschneiden (Remontierschnitt). Im September folgt eine zweite Blüte."]]),
-P("katzenminze","Katzenminze","Nepeta × faassenii","Stauden","B","Sonne",1,"voll winterhart","Unverwüstlich, lange Blütezeit, beliebt bei Bienen. Passt zu Rosen.",[
- ["schnitt","06-25","07-20","Nach der ersten Blüte um die Hälfte zurückschneiden, dann blüht sie erneut."],
- ["schnitt","03-01","03-31","Alte Triebe bodennah abschneiden."]]),
-P("storchschnabel","Storchschnabel","Geranium (Stauden)","Stauden","B","Halbschatten",2,"voll winterhart","Bodendeckende, unkomplizierte Staude für Sonne bis Halbschatten.",[
- ["schnitt","07-01","07-31","Nach der Blüte bodennah zurückschneiden, frisches Laub und oft Nachblüte."],
- ["teilen","03-15","04-30","Alle 4–5 Jahre teilen, wenn die Mitte verkahlt."]]),
-P("funkie","Funkie","Hosta","Stauden","L","Schatten",3,"voll winterhart","Blattschmuckstaude für Schatten und Halbschatten. Schnecken sind der Hauptgegner.",[
- ["pflege","04-01","06-15","Ab Austrieb Schneckenschutz: absammeln am Abend, Schneckenkragen oder Eisen-III-Phosphat."],
- ["teilen","03-25","04-30","Teilen, sobald die Spitzen sichtbar sind, mit dem Spaten durchstechen."],
- ["duengen","04-01","05-15","Kompost und etwas Hornspäne."],
- ["schnitt","11-01","11-30","Eingezogenes Laub entfernen (Schneckenverstecke)."]]),
-P("sonnenhut","Sonnenhut","Echinacea purpurea","Stauden","B","Sonne",1,"winterhart","Präriestaude, blüht bis in den Herbst. Samenstände sind Vogelfutter und Winterschmuck.",[
- ["schnitt","03-01","03-31","Samenstände über Winter stehen lassen, im März bodennah schneiden."],
- ["pflege","07-15","09-15","Verblühtes abschneiden verlängert die Blüte."]]),
-P("fetthenne","Fetthenne","Hylotelephium (Sedum telephium)","Stauden","B","Sonne",1,"voll winterhart","Spätblüher für trockene Plätze, im Herbst Insektenmagnet. Steht im Winter dekorativ.",[
- ["schnitt","03-01","03-31","Alte Stängel bodennah abschneiden."],
- ["pflege","05-20","06-10","Chelsea-Chop: um ein Drittel einkürzen, dann kippt sie nicht auseinander."],
- ["teilen","04-01","04-30","Alle 3–4 Jahre teilen."]]),
-P("taglilie","Taglilie","Hemerocallis","Stauden","B","Sonne",2,"voll winterhart","Robust und langlebig, jede Blüte hält nur einen Tag.",[
- ["pflege","07-01","08-31","Verblühte Stiele bodennah entfernen."],
- ["teilen","08-20","09-20","Alle 5 Jahre teilen, Laub auf 15 cm einkürzen."],
- ["duengen","04-01","05-15","Kompost genügt."]]),
-P("herbstanemone","Herbstanemone","Anemone hupehensis","Stauden","B","Halbschatten",2,"winterhart, jung schützen","Blüht von August bis Oktober, breitet sich mit Ausläufern aus.",[
- ["schnitt","02-20","03-31","Abgestorbenes Laub im Frühjahr entfernen."],
- ["schutz","11-01","11-30","Im ersten Winter mit Laub abdecken."]]),
-P("christrose","Christrose","Helleborus niger","Stauden","B","Halbschatten",2,"voll winterhart","Winterblüher, giftig, liebt Kalk und ungestörten Standort.",[
- ["pflege","12-01","01-31","Alte, fleckige Blätter abschneiden, damit die Blüten frei stehen und Schwarzfleckenkrankheit sich nicht ausbreitet."],
- ["duengen","03-15","04-15","Kompost und etwas Kalk."]]),
-P("chinaschilf","Chinaschilf","Miscanthus sinensis","Gräser","L","Sonne",2,"voll winterhart","Strukturgras mit Winteraspekt. Halme stehen bis zum Frühjahr.",[
- ["schutz","11-01","11-30","Halme locker zusammenbinden. Schützt das Herz vor Nässe."],
- ["schnitt","03-01","04-10","Vor dem Neuaustrieb bodennah auf 10–15 cm zurückschneiden (Handschuhe, Blätter sind scharf)."],
- ["teilen","04-15","05-31","Bei Bedarf teilen, Gräser erst bei Wärme umsetzen."]]),
-P("pampasgras","Pampasgras","Cortaderia selloana","Gräser","L","Sonne",1,"bedingt winterhart","Imposant, aber nässeempfindlich. Wasser im Herz führt zu Fäulnis.",[
- ["schutz","10-25","11-20","Blätter zu einem Schopf zusammenbinden, Basis mit Laub bedecken."],
- ["schnitt","04-01","04-30","Alte Halme herausschneiden, wenn kein Frost mehr droht."]]),
-P("lampenputzergras","Lampenputzergras","Pennisetum alopecuroides","Gräser","L","Sonne",2,"winterhart","Kompaktes Gras mit flauschigen Ähren, schön im Herbst.",[
- ["schnitt","03-15","04-15","Bodennah zurückschneiden, sobald Neuaustrieb sichtbar ist."],
- ["schutz","11-01","11-30","Halme stehen lassen, nicht zurückschneiden."]]),
-P("tulpe","Tulpen","Tulipa","Zwiebeln & Knollen","W","Sonne",1,"winterhart","Brauchen kalten Winter für die Blüte. Mäuse lieben sie: in Wühlmausgebieten Pflanzkörbe verwenden.",[
- ["pflanzen","10-01","11-20","15–20 cm tief setzen (dreifache Zwiebelhöhe), Spitze nach oben, in Tuffs zu 10–15 Stück."],
- ["duengen","03-01","03-31","Beim Austrieb etwas Kompost oder Zwiebelblumendünger."],
- ["pflege","05-01","06-15","Verblühtes abschneiden, Laub einziehen lassen, bis es gelb ist. Erst dann entfernen."]]),
-P("narzisse","Narzissen","Narcissus","Zwiebeln & Knollen","W","Sonne",2,"voll winterhart","Verwildern gut, werden von Wühlmäusen gemieden.",[
- ["pflanzen","09-01","10-31","10–15 cm tief setzen, möglichst bis Ende Oktober, damit sie noch einwurzeln."],
- ["pflege","04-20","06-10","Samenstände abknipsen, Laub mindestens 6 Wochen stehen lassen."],
- ["teilen","06-15","07-31","Bei nachlassender Blüte Horste ausgraben, teilen, sofort neu setzen."]]),
-P("krokus","Krokusse","Crocus","Zwiebeln & Knollen","W","Sonne",1,"voll winterhart","Frühe Bienenweide, gut im Rasen zum Verwildern. Rasen erst mähen, wenn das Laub eingezogen ist.",[
- ["pflanzen","09-15","11-15","5–8 cm tief in Gruppen stecken, im Rasen mit einem Pflanzstab."]]),
-P("allium","Zierlauch","Allium (Zierlauch)","Zwiebeln & Knollen","W","Sonne",1,"winterhart","Kugelblüten im Frühsommer, Samenstände bleiben lange dekorativ.",[
- ["pflanzen","09-15","10-31","15–20 cm tief setzen, durchlässiger Boden."],
- ["pflege","07-01","08-31","Laub einziehen lassen, Samenstände nach Wunsch stehen lassen."]]),
-P("dahlie","Dahlien","Dahlia","Zwiebeln & Knollen","B","Sonne",3,"nicht winterhart","Knollen müssen frostfrei überwintern. Blühen von Juli bis zum Frost, Starkzehrer.",[
- ["auspflanzen","05-15","06-10","Nach den Eisheiligen Knollen 5–10 cm tief setzen, Stütze gleich mit einstecken."],
- ["duengen","06-15","08-15","Alle 3 Wochen Blühdünger, kaliumbetont."],
- ["pflege","07-01","10-15","Verblühtes laufend abschneiden, Schnecken kontrollieren."],
- ["schutz","10-20","11-15","Nach dem ersten Frost Stängel auf 10 cm kürzen, Knollen ausgraben, abtrocknen lassen und bei 5–8 °C luftig und dunkel lagern."]]),
-P("rosmarin","Rosmarin","Salvia rosmarinus","Kräuter","L","Sonne",1,"bedingt winterhart","Mediterran: Sonne, Wärme, magerer Boden. Im Kübel sicherer zu überwintern.",[
- ["schnitt","04-15","05-31","Nach der Blüte leicht in Form schneiden, nicht ins alte Holz."],
- ["ernte","05-01","09-30","Triebspitzen ernten, das hält ihn buschig."],
- ["schutz","10-20","11-20","Kübel hell und frostfrei bei 5–10 °C überwintern. Im Beet: Vlies und Reisig, geschützter Platz an der Hauswand."]]),
-P("salbei","Salbei","Salvia officinalis","Kräuter","L","Sonne",1,"winterhart","Halbstrauch, verholzt mit den Jahren. Rückschnitt hält ihn jung.",[
- ["schnitt","04-01","04-30","Um ein Drittel einkürzen, immer über beblätterten Abschnitten."],
- ["ernte","05-15","09-30","Blätter vor der Blüte ernten, dann ist das Aroma am stärksten."]]),
-P("thymian","Thymian","Thymus vulgaris","Kräuter","L","Sonne",1,"winterhart","Bodendeckend bis halbstrauchig, mag Kalk und Trockenheit.",[
- ["schnitt","04-01","04-30","Um ein Drittel zurückschneiden."],
- ["ernte","05-15","09-15","Triebspitzen laufend ernten, vor der Blüte am würzigsten."]]),
-P("schnittlauch","Schnittlauch","Allium schoenoprasum","Kräuter","L","Halbschatten",2,"voll winterhart","Ausdauernd, treibt nach jedem Schnitt neu.",[
- ["teilen","03-15","04-30","Alle 3 Jahre Horst teilen, verjüngt die Pflanze."],
- ["ernte","04-01","10-15","Halme 3 cm über dem Boden abschneiden, nicht nur die Spitzen."]]),
-P("minze","Minze","Mentha","Kräuter","L","Halbschatten",3,"voll winterhart","Wuchert stark über Ausläufer. Am besten mit Wurzelsperre oder im Topf.",[
- ["schnitt","06-15","07-15","Vor oder in der Blüte kräftig zurückschneiden, treibt frisch nach."],
- ["ernte","05-01","09-30","Triebspitzen ernten."]]),
-P("apfelbaum","Apfelbaum","Malus domestica","Obst","F","Sonne",2,"voll winterhart","Der Schnitt bestimmt Ertrag und Gesundheit. Ziel ist eine lichte Krone, in die Sonne fällt.",[
- ["schnitt","01-15","03-15","Winterschnitt an frostfreien Tagen (nicht unter −5 °C): nach innen wachsende, sich kreuzende und steile Triebe entfernen, Leittriebe einkürzen."],
- ["duengen","03-15","04-30","Kompost auf die Baumscheibe, Baumscheibe frei von Gras halten."],
- ["schnitt","07-15","08-15","Sommerschnitt: Wasserschosse (senkrechte Triebe) ausreißen oder abschneiden."],
- ["ernte","08-20","10-20","Reif, wenn sich der Apfel mit einer Drehung leicht vom Zweig löst und die Kerne braun sind."],
- ["pflanzen","10-20","11-30","Pflanzloch doppelt so groß wie der Wurzelballen, Pfahl auf der Westseite, Veredelungsstelle über der Erde."]]),
-P("kirschbaum","Süßkirsche","Prunus avium","Obst","F","Sonne",2,"voll winterhart","Wird groß. Wunden heilen im Sommer am besten, daher Schnitt nach der Ernte.",[
- ["ernte","06-01","07-15","Mit Stiel ernten, wenn die Früchte vollfarbig sind."],
- ["schnitt","07-15","08-31","Direkt nach der Ernte auslichten: abgetragene und nach innen wachsende Äste entfernen."],
- ["duengen","03-15","04-15","Kompost auf die Baumscheibe."]]),
-P("zwetschge","Zwetschge","Prunus domestica","Obst","F","Sonne",2,"voll winterhart","Robust, trägt am zwei- bis dreijährigen Holz.",[
- ["schnitt","07-20","08-31","Nach der Ernte auslichten, Konkurrenztriebe entfernen."],
- ["ernte","08-15","09-30","Reif, wenn sie am Stielansatz leicht schrumpelig sind."],
- ["duengen","03-15","04-15","Kompost oder organischer Obstdünger."]]),
-P("himbeere","Himbeeren (Sommer)","Rubus idaeus","Obst","F","Sonne",2,"voll winterhart","Sommersorten tragen an den Ruten des Vorjahres.",[
- ["ernte","06-20","07-31","Alle 2–3 Tage pflücken, vollreif schmecken sie am besten."],
- ["schnitt","08-01","08-31","Abgetragene Ruten bodennah abschneiden, pro Meter 8–10 kräftige Jungruten stehen lassen."],
- ["duengen","03-15","04-15","Beerendünger und Mulch, flach wurzelnd: nicht hacken."]]),
-P("herbsthimbeere","Himbeeren (Herbst)","Rubus idaeus 'Autumn Bliss' u. a.","Obst","F","Sonne",2,"voll winterhart","Tragen am diesjährigen Trieb, praktisch madenfrei.",[
- ["schnitt","02-01","03-15","Alle Ruten bodennah abschneiden."],
- ["ernte","08-15","10-15","Laufend pflücken."],
- ["duengen","03-20","04-30","Beerendünger und Mulch."]]),
-P("johannisbeere","Johannisbeere","Ribes rubrum","Obst","F","Sonne",2,"voll winterhart","Trägt am besten an 1- bis 3-jährigem Holz.",[
- ["ernte","06-20","07-31","Ganze Rispen abzupfen, wenn alle Beeren gefärbt sind."],
- ["schnitt","07-20","08-31","Nach der Ernte die ältesten Triebe bodennah entfernen, 8–10 Haupttriebe behalten."],
- ["duengen","03-15","04-15","Beerendünger, Mulch aus Rasenschnitt."]]),
-P("erdbeere","Erdbeeren","Fragaria × ananassa","Obst","F","Sonne",2,"winterhart","Beet alle 3 Jahre erneuern, der Ertrag lässt dann deutlich nach.",[
- ["ernte","06-01","07-10","Morgens pflücken, mit Stiel."],
- ["pflege","07-15","08-31","Nach der Ernte Ausläufer und alte Blätter entfernen, Herz schonen."],
- ["pflanzen","07-20","08-31","Neue Pflanzen setzen, Herz nicht mit Erde bedecken."],
- ["duengen","08-01","08-31","Nach der Ernte Beerendünger, legt die Blüten fürs nächste Jahr an."]]),
-P("clematis3","Clematis (Gruppe 3, sommerblühend)","Clematis viticella u. a.","Kletterpflanzen","B","Sonne",2,"voll winterhart","Blüht am neuen Trieb. Fuß beschatten, Kopf in die Sonne.",[
- ["schnitt","02-20","03-31","Alle Triebe auf 20–40 cm über dem Boden zurückschneiden."],
- ["duengen","04-01","06-30","Organischer Dünger im April und Juni."],
- ["pflege","04-15","06-15","Neue Triebe ans Gitter leiten."]]),
-P("clematis1","Clematis (Gruppe 1, frühblühend)","Clematis montana / alpina","Kletterpflanzen","B","Sonne",2,"voll winterhart","Blüht im Frühling am alten Holz. Nur schneiden, wenn sie zu groß wird.",[
- ["schnitt","05-20","06-30","Direkt nach der Blüte bei Bedarf einkürzen und auslichten."],
- ["duengen","03-15","04-15","Kompost um den Fuß."]]),
-P("blauregen","Blauregen","Wisteria sinensis","Kletterpflanzen","B","Sonne",2,"winterhart","Sehr wüchsig, braucht stabiles Gerüst. Ohne Schnitt kaum Blüten.",[
- ["schnitt","07-15","08-20","Sommerschnitt: diesjährige Langtriebe auf 4–6 Blätter kürzen."],
- ["schnitt","01-15","02-28","Winterschnitt: dieselben Kurztriebe auf 2–3 Knospen kürzen. Dicke Blütenknospen schonen."]]),
-P("efeu","Efeu","Hedera helix","Kletterpflanzen","L","Schatten",2,"voll winterhart","Immergrün, wichtig für Insekten im Herbst. Haftwurzeln können Putz beschädigen.",[
- ["schnitt","03-15","04-30","Von Fenstern, Dachrinnen und Holz fernhalten, Ränder einkürzen."]]),
-P("geranie","Geranien","Pelargonium","Kübelpflanzen","B","Sonne",2,"nicht winterhart","Balkonklassiker. Lässt sich hell und kühl gut überwintern.",[
- ["auspflanzen","05-15","06-05","Nach den Eisheiligen ins Freie, Balkonkästen mit frischer Erde."],
- ["duengen","05-20","08-31","Wöchentlich Flüssigdünger für Balkonpflanzen ins Gießwasser."],
- ["pflege","06-01","09-30","Verblühtes samt Stiel ausbrechen."],
- ["schutz","10-05","10-31","Vor dem ersten Frost einräumen, auf ein Drittel zurückschneiden, hell bei 5–10 °C kaum gießen."]]),
-P("oleander","Oleander","Nerium oleander","Kübelpflanzen","B","Sonne",3,"leichter Frost bis ca. −5 °C","Mediterrane Kübelpflanze, giftig. Braucht im Sommer viel Wasser und Dünger.",[
- ["schnitt","03-01","04-15","Vor dem Ausräumen: einzelne lange oder kahle Triebe bodennah schneiden. Blütenstände nicht abschneiden, sie blühen nach."],
- ["auspflanzen","04-20","05-20","Ausräumen, wenn keine Fröste unter −3 °C mehr drohen, zuerst in den Halbschatten."],
- ["duengen","05-01","08-31","Wöchentlich Kübelpflanzendünger, Untersetzer darf Wasser haben."],
- ["schutz","10-25","11-20","So lange wie möglich draußen lassen, vor Frost unter −5 °C hell und kühl (5–10 °C) einräumen."]]),
-P("olivenbaum","Olivenbaum","Olea europaea","Kübelpflanzen","F","Sonne",1,"leichter Frost bis ca. −5 °C","Robust im Kübel, verträgt Trockenheit besser als Nässe.",[
- ["schnitt","03-15","04-30","Krone auslichten, nach innen wachsende Zweige entfernen."],
- ["duengen","04-15","08-15","Alle 2 Wochen Kübelpflanzendünger."],
- ["schutz","11-01","11-30","Hell und kühl (5–10 °C) überwintern, wenig gießen. In milden Lagen mit Vlies draußen möglich."]]),
-P("petunie","Petunien / Surfinien","Petunia","Kübelpflanzen","B","Sonne",3,"nicht winterhart","Blühen den ganzen Sommer, brauchen Eisenvorrat (sonst gelbe Blätter).",[
- ["auspflanzen","05-15","06-05","Nach den Eisheiligen pflanzen."],
- ["duengen","05-25","09-15","Wöchentlich Petunien- oder Balkondünger mit Eisen."],
- ["schnitt","07-15","08-10","Bei langen, kahlen Trieben um ein Drittel einkürzen, verjüngt die Pflanze."]]),
-P("rasen","Rasen","Poa / Lolium / Festuca","Rasen","L","Sonne",2,"winterhart","Dichter Rasen ist die Folge von regelmäßigem Mähen, ausreichender Nährstoffversorgung und gelegentlichem, tiefem Gießen.",[
- ["duengen","03-20","04-30","Langzeit-Rasendünger, sobald das Gras wächst."],
- ["pflege","04-15","05-20","Bei Rasenfilz vertikutieren (Messer nur 2–3 mm tief), Lücken nachsäen."],
- ["duengen","06-01","06-30","Zweite Düngung im Frühsommer."],
- ["aussaat","08-20","09-20","Kahle Stellen nachsäen, Saat 1 cm einrechen, 3 Wochen feucht halten."],
- ["duengen","09-15","10-20","Herbstdünger, kaliumbetont, stärkt gegen Frost und Pilze."],
- ["pflege","10-20","11-20","Letzter Schnitt auf 4–5 cm, Laub abrechen."]]),
-/* ---- Erweiterung: Sträucher ---- */
-P("weigelie","Weigelie","Weigela florida","Sträucher","B","Sonne",2,"voll winterhart","Blüht im Mai und Juni am Vorjahrestrieb, oft mit Nachblüte im Sommer. Wird ohne Schnitt nach einigen Jahren sparrig.",[
- ["schnitt","06-10","07-10","Direkt nach der Blüte 2–3 der ältesten Triebe bodennah herausschneiden, abgeblühte Zweige bis zu einem kräftigen Seitentrieb einkürzen."],
- ["duengen","03-20","04-30","Kompost um den Strauch verteilen."]]),
-P("spiere-fruehling","Frühlingsspiere / Brautspiere","Spiraea × arguta, S. × vanhouttei","Sträucher","B","Sonne",1,"voll winterhart","Weiße Blütenkaskaden im April und Mai am Vorjahrestrieb. Anspruchslos.",[
- ["schnitt","05-15","06-15","Nach der Blüte alle 2–3 Jahre die ältesten Triebe bodennah entfernen. Nicht einkürzen, sonst geht die überhängende Form verloren."]]),
-P("spiere-sommer","Sommerspiere","Spiraea japonica","Sträucher","B","Sonne",1,"voll winterhart","Kompakter Kleinstrauch mit rosa Blütendolden im Sommer, blüht am neuen Holz.",[
- ["schnitt","03-01","03-31","Kräftig auf 20–30 cm über dem Boden zurückschneiden, das hält ihn kompakt und blühfreudig."],
- ["pflege","07-15","08-31","Verblühte Dolden abschneiden, oft folgt eine Nachblüte."]]),
-P("deutzie","Deutzie / Sternchenstrauch","Deutzia","Sträucher","B","Sonne",2,"voll winterhart","Weiße bis rosa Blütenrispen im Frühsommer am Vorjahrestrieb.",[
- ["schnitt","06-15","07-15","Nach der Blüte auslichten: älteste Triebe bodennah entfernen, Verblühtes bis zu einem jungen Seitentrieb kürzen."]]),
-P("pfeifenstrauch","Pfeifenstrauch / Falscher Jasmin","Philadelphus coronarius","Sträucher","B","Sonne",2,"voll winterhart","Stark duftende weiße Blüten im Juni. Robust und schnell wachsend.",[
- ["schnitt","06-20","07-20","Nach der Blüte ein Drittel der ältesten Triebe bodennah herausnehmen."],
- ["duengen","03-20","04-30","Kompost oder organischer Volldünger."]]),
-P("kolkwitzie","Kolkwitzie / Perlmuttstrauch","Kolkwitzia amabilis","Sträucher","B","Sonne",1,"voll winterhart","Überhängender Strauch mit zartrosa Glöckchen im Mai und Juni.",[
- ["schnitt","06-15","07-15","Nach der Blüte alle 2–3 Jahre alte Triebe bodennah entfernen, sonst verkahlt er."]]),
-P("zierquitte","Zierquitte","Chaenomeles","Sträucher","B","Sonne",1,"voll winterhart","Leuchtend rote oder orange Blüten vor dem Laub, im Herbst duftende Früchte (gekocht essbar).",[
- ["schnitt","04-25","05-31","Nach der Blüte auslichten und zu lange Triebe einkürzen."],
- ["ernte","09-20","10-31","Früchte für Gelee ernten, wenn sie gelb sind und duften."]]),
-P("schneeball","Gewöhnlicher Schneeball","Viburnum opulus 'Roseum'","Sträucher","B","Halbschatten",3,"voll winterhart","Ballförmige weiße Blüten im Mai. Wird gerne von Schwarzen Bohnenläusen und dem Schneeballblattkäfer befallen.",[
- ["pflege","04-20","06-15","Triebspitzen auf Blattläuse und Lochfraß (Blattkäferlarven) kontrollieren, befallene Spitzen abschneiden."],
- ["schnitt","06-01","06-30","Nach der Blüte nur auslichten, älteste Triebe bodennah."],
- ["pflege","11-01","02-28","Im Winter Zweigspitzen auf Eigelege des Blattkäfers absuchen (kleine Narben in Reihen) und abschneiden."]]),
-P("duftschneeball","Winter-Duftschneeball","Viburnum × bodnantense","Sträucher","B","Halbschatten",2,"voll winterhart","Blüht duftend in milden Phasen von November bis März.",[
- ["schnitt","04-01","04-30","Nach der Blüte nur alte Triebe bodennah entfernen, nicht einkürzen."]]),
-P("garteneibisch","Garteneibisch / Hibiskus","Hibiscus syriacus","Sträucher","B","Sonne",2,"winterhart, jung schützen","Blüht von Juli bis September am neuen Holz und treibt im Frühjahr spät aus. Erst ab Juni als tot einstufen.",[
- ["schnitt","03-01","04-15","Vorjahrestriebe um ein Drittel einkürzen, schwache und nach innen wachsende Triebe entfernen."],
- ["duengen","04-15","06-30","Blühpflanzendünger im Frühjahr und Frühsommer."],
- ["schutz","11-01","11-30","Junge Pflanzen: Wurzelbereich mit Laub mulchen."]]),
-P("bartblume","Bartblume","Caryopteris × clandonensis","Sträucher","B","Sonne",1,"bedingt winterhart","Blaue Spätsommerblüte, Bienenmagnet. Mag es trocken und warm.",[
- ["schnitt","03-20","04-20","Auf 10–20 cm über dem Boden zurückschneiden, sobald keine starken Fröste mehr drohen."],
- ["schutz","11-15","12-15","Basis mit Laub oder Reisig abdecken."]]),
-P("blauraute","Blauraute / Perovskie","Salvia yangii (Perovskia)","Sträucher","B","Sonne",1,"winterhart","Silbriges Laub, lavendelblaue Rispen von Juli bis September. Für trockene, sonnige Plätze.",[
- ["schnitt","04-01","04-30","Auf 20–30 cm zurückschneiden, wenn der Neuaustrieb sichtbar wird."]]),
-P("fingerstrauch","Fingerstrauch","Potentilla fruticosa","Sträucher","B","Sonne",1,"voll winterhart","Kleiner, sehr robuster Dauerblüher von Juni bis Oktober.",[
- ["schnitt","03-01","04-15","Um ein Drittel einkürzen, alle paar Jahre einige alte Triebe bodennah entfernen."]]),
-P("zaubernuss","Zaubernuss","Hamamelis × intermedia","Sträucher","B","Halbschatten",2,"voll winterhart","Fadenförmige Winterblüten, oft duftend, prachtvolle Herbstfärbung. Wächst langsam und verträgt Schnitt schlecht.",[
- ["schnitt","03-15","04-15","Nur bei Bedarf direkt nach der Blüte: störende Triebe entfernen. Wildtriebe unterhalb der Veredelung bodennah abreißen."],
- ["pflege","06-01","08-31","Bei Trockenheit gießen und mulchen, flache Wurzeln."]]),
-P("felsenbirne","Felsenbirne","Amelanchier lamarckii","Sträucher","B","Sonne",1,"voll winterhart","Weiße Frühlingsblüte, essbare blauschwarze Beeren im Juni, leuchtend rote Herbstfärbung.",[
- ["ernte","06-15","07-15","Beeren ernten, wenn sie dunkelblau sind. Vögel sind schnell."],
- ["schnitt","07-15","08-31","Nur bei Bedarf auslichten, sie wächst von selbst in schöner Form."]]),
-P("kornelkirsche","Kornelkirsche","Cornus mas","Sträucher","B","Sonne",1,"voll winterhart","Heimischer Großstrauch mit gelber Blüte im März, essbare rote Früchte im Spätsommer. Wichtige frühe Bienenweide.",[
- ["schnitt","04-01","04-30","Nach der Blüte nur auslichten, als Hecke auch Formschnitt im Juni."],
- ["ernte","08-20","09-30","Früchte ernten, wenn sie dunkelrot sind und sich leicht lösen."]]),
-P("hartriegel","Roter Hartriegel","Cornus alba 'Sibirica'","Sträucher","L","Sonne",3,"voll winterhart","Leuchtend rote Rinde im Winter, die nur an jungen Trieben kräftig ist.",[
- ["schnitt","03-01","03-31","Jedes Jahr ein Drittel der ältesten, dunkleren Triebe bodennah schneiden, damit viele rote Jungtriebe nachkommen."]]),
-P("berberitze","Berberitze","Berberis thunbergii","Sträucher","L","Sonne",1,"voll winterhart","Bedornter Kleinstrauch, oft mit rotem Laub. Gut als niedrige Hecke.",[
- ["schnitt","06-15","07-15","Formschnitt nach dem Austrieb, Handschuhe tragen."],
- ["schnitt","03-01","03-31","Alle paar Jahre alte Triebe bodennah entfernen."]]),
-P("feuerdorn","Feuerdorn","Pyracantha coccinea","Sträucher","F","Sonne",1,"winterhart","Immergrün, weiße Blüte im Mai, orange oder rote Beeren bis in den Winter. Gut an Wänden.",[
- ["schnitt","06-01","06-30","Nach der Blüte überlange Triebe kürzen, dabei Fruchtansätze schonen."],
- ["schnitt","08-15","09-10","Neue Triebe, die die Beeren verdecken, auf 2–3 Blätter einkürzen."]]),
-P("ranunkelstrauch","Ranunkelstrauch","Kerria japonica","Sträucher","B","Halbschatten",2,"voll winterhart","Goldgelbe Blüten im April und Mai, grüne Triebe auch im Winter. Bildet Ausläufer.",[
- ["schnitt","05-15","06-15","Nach der Blüte abgeblühte Triebe bodennah entfernen, Ausläufer abstechen."]]),
-P("johanniskraut","Strauch-Johanniskraut","Hypericum 'Hidcote'","Sträucher","B","Sonne",1,"winterhart","Goldgelbe Schalenblüten von Juli bis Oktober am neuen Holz.",[
- ["schnitt","03-01","03-31","Um die Hälfte zurückschneiden, erfrorene Spitzen entfernen."]]),
-P("skimmie","Skimmie","Skimmia japonica","Sträucher","B","Schatten",2,"winterhart","Immergrüner Zwergstrauch mit roten Knospen im Winter. Braucht sauren, feuchten Boden und keine Wintersonne.",[
- ["duengen","04-01","05-15","Rhododendrondünger, mit Laub- oder Rindenmulch abdecken."],
- ["schutz","12-01","02-28","Vor Wintersonne schützen, an frostfreien Tagen gießen."]]),
-P("glanzmispel","Glanzmispel 'Red Robin'","Photinia × fraseri","Hecken","L","Sonne",2,"bedingt winterhart","Immergrün mit leuchtend rotem Austrieb. Jeder Schnitt löst neuen roten Austrieb aus.",[
- ["schnitt","05-25","06-20","Formschnitt nach dem ersten Austrieb."],
- ["schnitt","08-01","08-31","Zweiter Schnitt für erneuten roten Austrieb, später nicht mehr."],
- ["schutz","12-01","02-28","Vor Wintersonne und Ostwind schützen, an frostfreien Tagen gießen."]]),
-P("eibe","Eibe","Taxus baccata","Hecken","L","Schatten",2,"voll winterhart","Heimisch, sehr langlebig und als einziges Nadelgehölz auch aus altem Holz austriebsfähig. Alle Teile außer dem roten Samenmantel sind giftig.",[
- ["schnitt","06-20","08-31","Formschnitt nach dem Austrieb, bei Bedarf auch kräftiger Verjüngungsschnitt."],
- ["duengen","03-20","04-30","Kompost oder Koniferendünger."]]),
-P("magnolie","Tulpen-Magnolie","Magnolia × soulangeana","Sträucher","B","Sonne",2,"winterhart, Blüte spätfrostgefährdet","Große Blüten vor dem Laubaustrieb im April. Verträgt Schnitt schlecht, Wunden heilen langsam.",[
- ["schnitt","06-15","07-31","Nur bei Bedarf einzelne störende Äste auf Astring entfernen, nie einkürzen."],
- ["duengen","03-15","04-15","Etwas saurer Dünger oder Kompost, flache Wurzeln: nicht hacken."],
- ["pflanzen","04-01","05-15","Im Frühjahr pflanzen, nicht im Herbst."]]),
-P("ginster","Edelginster","Cytisus scoparius","Sträucher","B","Sonne",1,"winterhart","Gelbe Blütenfülle im Mai auf mageren, sauren Böden. Kurzlebig und nicht ins alte Holz schneiden.",[
- ["schnitt","06-01","06-30","Nach der Blüte die grünen Triebe um die Hälfte einkürzen (Samenhülsen weg). Nicht ins verholzte Holz."]]),
-P("schneeheide","Schneeheide","Erica carnea","Sträucher","B","Sonne",1,"voll winterhart","Blüht von Dezember bis April, verträgt als einzige Heide Kalk.",[
- ["schnitt","04-01","04-30","Nach der Blüte die verblühten Triebe mit der Schere einkürzen."]]),
-P("besenheide","Besenheide","Calluna vulgaris","Sträucher","B","Sonne",2,"winterhart","Spätsommerblüher für sauren, sandigen Boden.",[
- ["schnitt","03-15","04-15","Verblühte Triebe vom Vorjahr bis ins grüne Laub einkürzen, nicht ins Holz."],
- ["schutz","12-01","02-28","Bei Kahlfrost mit Reisig vor Wintersonne schützen."]]),
-P("azalee","Japanische Azalee","Rhododendron obtusum-Hybriden","Sträucher","B","Halbschatten",3,"winterhart","Kompakt, im Mai über und über mit Blüten bedeckt. Braucht sauren, humosen, feuchten Boden.",[
- ["pflege","05-25","06-25","Nach der Blüte leicht in Form schneiden oder Verblühtes auszupfen."],
- ["duengen","03-20","04-30","Rhododendrondünger und Rindenmulch."],
- ["schutz","12-01","02-28","Vor Wintersonne schützen, an frostfreien Tagen gießen."]]),
-P("zwergmispel","Teppich-Zwergmispel","Cotoneaster dammeri","Sträucher","L","Halbschatten",1,"voll winterhart","Immergrüner Bodendecker für Böschungen, rote Beeren im Herbst.",[
- ["schnitt","03-01","04-15","Ränder einkürzen, verkahlte Stellen zurückschneiden."]]),
-P("strauchpfingstrose","Strauch-Pfingstrose","Paeonia × suffruticosa","Sträucher","B","Sonne",2,"winterhart","Verholzende Pfingstrose mit riesigen Blüten im Mai. Wird sehr alt und mag keinen Standortwechsel.",[
- ["pflege","05-25","06-25","Verblühtes abschneiden, Samenstände entfernen."],
- ["schnitt","03-01","03-31","Nur erfrorene oder tote Triebspitzen bis zur ersten gesunden Knospe entfernen."],
- ["duengen","03-15","04-15","Kompost und etwas Kalk."]]),
-P("rambler","Ramblerrose (einmalblühend)","Rosa (Rambler)","Rosen","B","Sonne",2,"voll winterhart","Sehr wüchsig, klettert in Bäume und Pergolen. Blüht einmal im Juni am Vorjahrestrieb.",[
- ["schnitt","07-20","08-31","Nach der Blüte nur auslichten: einige alte Triebe bodennah entfernen, junge Triebe anbinden. Kein Frühjahrsschnitt."],
- ["duengen","03-25","04-30","Rosendünger oder Kompost."]]),
-P("kletterhortensie","Kletterhortensie","Hydrangea petiolaris","Kletterpflanzen","B","Schatten",2,"voll winterhart","Klettert mit Haftwurzeln an Wänden und Bäumen, auch auf der Nordseite. Braucht einige Jahre bis zur ersten Blüte.",[
- ["schnitt","06-25","07-31","Nach der Blüte zu lange und abstehende Triebe einkürzen."],
- ["duengen","04-01","05-15","Kompost oder Hortensiendünger."]]),
-P("geissblatt","Geißblatt","Lonicera × heckrottii u. a.","Kletterpflanzen","B","Halbschatten",2,"voll winterhart","Duftende Röhrenblüten, besonders abends. Wurzeln im Schatten, Triebe in der Sonne.",[
- ["schnitt","03-01","03-31","Ausgeblühte und verkahlte Triebe einkürzen, alle paar Jahre alte Triebe bodennah herausnehmen."],
- ["pflege","05-01","06-30","Auf Blattläuse kontrollieren, befallene Spitzen abschneiden."]]),
-P("wilderwein","Wilder Wein","Parthenocissus tricuspidata","Kletterpflanzen","L","Sonne",2,"voll winterhart","Selbstklimmer mit Haftscheiben, flammend rote Herbstfärbung. Sehr wüchsig.",[
- ["schnitt","07-01","08-31","Von Fenstern, Dachrinnen und Ziegeln zurückschneiden."],
- ["schnitt","02-01","03-15","Kräftiger Rückschnitt im Winter, falls er zu groß wird."]]),
-P("trompetenblume","Trompetenblume","Campsis radicans","Kletterpflanzen","B","Sonne",2,"winterhart, braucht Wärme","Orange Trompetenblüten im Hochsommer am neuen Holz. Braucht einen warmen, geschützten Platz.",[
- ["schnitt","02-15","03-31","Alle Seitentriebe des Vorjahres auf 2–4 Augen zurückschneiden (Zapfenschnitt)."],
- ["schutz","11-15","12-15","Junge Pflanzen am Fuß mit Laub schützen."]]),
-P("clematis2","Clematis (Gruppe 2, großblumig)","Clematis-Hybriden ('Nelly Moser', 'The President' u. a.)","Kletterpflanzen","B","Sonne",2,"voll winterhart","Erste Blüte im Mai und Juni am alten Holz, zweite Blüte im Spätsommer am neuen. Clematiswelke kann einzelne Triebe welken lassen.",[
- ["schnitt","02-20","03-31","Nur leicht einkürzen: Triebspitzen bis zum ersten kräftigen Knospenpaar, totes Holz entfernen."],
- ["schnitt","06-25","07-20","Nach der ersten Blüte Verblühtes mit einem Blattpaar abschneiden, fördert die Nachblüte."],
- ["duengen","04-01","06-30","Organischer Dünger im April und Juni, Fuß mulchen."]]),
-
-/* ---- Erweiterung: Stauden ---- */
-P("phlox","Flammenblume / Hoher Phlox","Phlox paniculata","Stauden","B","Sonne",3,"voll winterhart","Duftende Blütendolden im Hochsommer. Anfällig für Mehltau, wenn er zu trocken und eng steht.",[
- ["duengen","04-01","05-31","Kompost und organischer Volldünger, Starkzehrer."],
- ["pflege","06-01","08-31","Bei Trockenheit durchdringend gießen, nie über das Laub. Mehltaubefallene Blätter entfernen."],
- ["pflege","07-20","08-31","Verblühte Dolden abschneiden, oft folgt eine Nachblüte."],
- ["schnitt","10-15","11-30","Bodennah zurückschneiden."],
- ["teilen","03-15","04-30","Alle 4–5 Jahre teilen, nur die kräftigen Randstücke neu setzen."]]),
-P("margerite","Sommermargerite","Leucanthemum × superbum","Stauden","B","Sonne",2,"voll winterhart","Große weiße Blüten im Sommer. Kurzlebig, wenn sie nicht geteilt wird.",[
- ["schnitt","07-15","08-10","Nach der Hauptblüte bodennah zurückschneiden, dann blüht sie im Herbst erneut."],
- ["teilen","03-25","04-30","Alle 3 Jahre teilen."]]),
-P("frauenmantel","Frauenmantel","Alchemilla mollis","Stauden","L","Halbschatten",2,"voll winterhart","Samtiges Laub, an dem Tautropfen perlen, gelbgrüne Blütenwolken. Sät sich stark aus.",[
- ["schnitt","07-01","07-31","Nach der Blüte bodennah abschneiden, bevor er sich aussät. Treibt frisch nach."]]),
-P("akelei","Akelei","Aquilegia","Stauden","B","Halbschatten",2,"voll winterhart","Zierliche Frühsommerblüten, kurzlebig, erhält sich durch Selbstaussaat.",[
- ["pflege","06-15","07-15","Samenstände stehen lassen, wenn sie sich aussäen soll, sonst abschneiden."],
- ["schnitt","07-15","08-15","Unschönes Laub bodennah abschneiden, es treibt frisch nach."]]),
-P("bartiris","Bart-Iris / Schwertlilie","Iris barbata","Stauden","B","Sonne",1,"voll winterhart","Prachtvolle Blüten im Mai und Juni. Das Rhizom muss oben in der Sonne liegen, nie mit Erde oder Mulch bedecken.",[
- ["pflege","06-15","07-15","Verblühte Stiele bodennah abschneiden."],
- ["teilen","07-15","08-31","Alle 3–4 Jahre: Horst ausgraben, junge Rhizomstücke abtrennen, Laub fächerförmig auf 15 cm kürzen, flach wieder einsetzen."],
- ["duengen","03-15","04-15","Wenig, stickstoffarm. Etwas Kalium fördert die Blüte."]]),
-P("lupine","Lupine","Lupinus polyphyllus","Stauden","B","Sonne",2,"voll winterhart","Hohe bunte Blütenkerzen im Juni. Mag keinen Kalk, ist kurzlebig.",[
- ["schnitt","06-25","07-20","Verblühte Kerzen vor der Samenbildung abschneiden, das bringt eine Nachblüte."],
- ["pflege","04-15","06-15","Auf Lupinenläuse (grau, wachsig) und Schnecken kontrollieren."]]),
-P("schafgarbe","Schafgarbe","Achillea filipendulina / A. millefolium","Stauden","B","Sonne",1,"voll winterhart","Flache Blütenteller im Sommer, sehr trockenheitsverträglich und insektenfreundlich.",[
- ["pflege","07-15","08-31","Verblühte Dolden abschneiden für Nachblüte."],
- ["schnitt","03-01","03-31","Alte Stängel bodennah entfernen."],
- ["teilen","03-25","04-30","Alle 3–4 Jahre teilen."]]),
-P("steppensalbei","Steppensalbei","Salvia nemorosa","Stauden","B","Sonne",1,"voll winterhart","Blauviolette Blütenkerzen ab Juni, Bienenweide. Mit Rückschnitt Blüte bis in den Herbst.",[
- ["schnitt","06-25","07-20","Nach der ersten Blüte handbreit über dem Boden abschneiden, zweite Blüte im Spätsommer."],
- ["schnitt","03-01","03-31","Alte Triebe bodennah schneiden."]]),
-P("maedchenauge","Mädchenauge","Coreopsis verticillata","Stauden","B","Sonne",1,"voll winterhart","Feines Laub, unzählige gelbe Sternblüten von Juni bis September.",[
- ["pflege","07-15","08-15","Nach dem ersten Blütenflor mit der Heckenschere um ein Drittel einkürzen."],
- ["schnitt","03-01","03-31","Bodennah zurückschneiden."]]),
-P("rudbeckie","Sonnenhut, gelb","Rudbeckia fulgida 'Goldsturm'","Stauden","B","Sonne",2,"voll winterhart","Goldgelbe Blüten mit dunkler Mitte von August bis Oktober.",[
- ["schnitt","03-01","03-31","Samenstände über Winter stehen lassen, im März bodennah schneiden."],
- ["teilen","03-25","04-30","Alle 4 Jahre teilen."]]),
-P("herbstaster","Herbstaster","Symphyotrichum novae-angliae / novi-belgii","Stauden","B","Sonne",2,"voll winterhart","Blütenwolken im September und Oktober, wichtige späte Insektennahrung. Glattblattastern neigen zu Mehltau.",[
- ["pflege","05-20","06-10","Um ein Drittel einkürzen, dann wird sie standfester (optional)."],
- ["pflege","07-01","09-15","Bei Trockenheit gießen, Mehltaubefall entfernen."],
- ["schnitt","03-01","03-31","Stängel bodennah schneiden."],
- ["teilen","04-01","04-30","Alle 3 Jahre teilen, sonst verkahlt die Mitte."]]),
-P("purpurgloeckchen","Purpurglöckchen","Heuchera","Stauden","L","Halbschatten",2,"winterhart","Farbiges Laub in Rot, Bernstein oder Silber. Friert sich im Winter gern aus dem Boden.",[
- ["pflege","03-01","03-31","Hochgefrorene Pflanzen wieder andrücken, alte Blätter entfernen."],
- ["teilen","04-01","04-30","Verkahlte, holzige Pflanzen teilen und tiefer setzen."]]),
-P("bergenie","Bergenie","Bergenia cordifolia","Stauden","L","Halbschatten",1,"voll winterhart","Große, ledrige, wintergrüne Blätter, rosa Blüten im April. Sehr robust.",[
- ["pflege","03-01","03-31","Braune und zerfressene Blätter entfernen."],
- ["teilen","08-15","09-15","Bei Bedarf teilen, Rhizomstücke flach einsetzen."]]),
-P("elfenblume","Elfenblume","Epimedium","Stauden","L","Schatten",1,"voll winterhart","Bodendecker für trockenen Schatten unter Gehölzen, zarte Blüten im April.",[
- ["schnitt","02-15","03-15","Altes Laub bodennah abschneiden, bevor die Blüten erscheinen. So stehen sie frei."]]),
-P("traenendesherz","Tränendes Herz","Lamprocapnos spectabilis","Stauden","B","Halbschatten",2,"voll winterhart","Herzförmige Blüten im Mai. Zieht nach der Blüte im Sommer ein, das ist normal.",[
- ["pflege","04-01","04-30","Austrieb bei Spätfrost mit Vlies schützen."],
- ["pflege","07-01","07-31","Eingezogenes Laub entfernen, Lücke mit Sommerblumen füllen."],
- ["teilen","09-15","10-15","Nur bei Bedarf teilen, sie mag Ruhe."]]),
-P("glockenblume","Glockenblume","Campanula persicifolia / C. portenschlagiana","Stauden","B","Halbschatten",2,"voll winterhart","Hohe und polsterbildende Arten, Blüte im Juni und Juli.",[
- ["schnitt","07-15","08-10","Nach der Blüte zurückschneiden, oft folgt eine Nachblüte."],
- ["pflege","04-01","06-15","Schnecken kontrollieren."]]),
-P("nelke","Federnelke / Pfingstnelke","Dianthus plumarius / D. gratianopolitanus","Stauden","B","Sonne",1,"winterhart","Duftende Blüten über blaugrünen Polstern. Will Sonne, Kalk und Trockenheit.",[
- ["schnitt","07-01","07-31","Nach der Blüte Blütenstiele samt etwas Laub einkürzen, hält die Polster dicht."]]),
-P("ehrenpreis","Ähren-Ehrenpreis","Veronica spicata","Stauden","B","Sonne",1,"voll winterhart","Schlanke blaue Ähren im Sommer, gut für Bienen.",[
- ["pflege","07-20","08-20","Verblühte Ähren abschneiden, oft Nachblüte."],
- ["schnitt","03-01","03-31","Bodennah zurückschneiden."]]),
-P("fingerhut","Fingerhut","Digitalis purpurea","Stauden","B","Halbschatten",2,"winterhart, zweijährig","Blüht im zweiten Jahr im Juni und stirbt danach meist ab, sät sich aber aus. Stark giftig.",[
- ["pflege","07-01","07-31","Samenstände für Aussaat stehen lassen oder abschneiden, wenn er sich nicht ausbreiten soll."],
- ["aussaat","06-01","07-15","Direktsaat für das übernächste Jahr: Lichtkeimer, Samen nur andrücken."]]),
-P("stockrose","Stockrose","Alcea rosea","Stauden","B","Sonne",2,"winterhart, kurzlebig","Bis 2 m hohe Blütenstängel im Sommer. Malvenrost (orange Pusteln unter den Blättern) ist häufig.",[
- ["pflege","05-15","08-31","Untere, rostige Blätter laufend entfernen und im Restmüll entsorgen."],
- ["schnitt","09-01","09-30","Nach der Blüte abschneiden, das verlängert die Lebensdauer. Samen bei Bedarf vorher ernten."],
- ["aussaat","06-01","07-31","Direktsaat für Blüte im nächsten Jahr."]]),
-P("astilbe","Prachtspiere","Astilbe","Stauden","B","Halbschatten",3,"voll winterhart","Federige Blütenrispen in Rosa, Rot und Weiß. Braucht konstant feuchten Boden.",[
- ["pflege","06-01","08-31","Nie austrocknen lassen, mulchen."],
- ["schnitt","03-01","03-31","Die dekorativen Samenstände bis zum Frühjahr stehen lassen, dann bodennah schneiden."],
- ["teilen","03-25","04-30","Alle 3–4 Jahre teilen."]]),
-P("sterndolde","Sterndolde","Astrantia major","Stauden","B","Halbschatten",3,"voll winterhart","Filigrane Sternblüten im Frühsommer, lange haltbar in der Vase.",[
- ["schnitt","07-01","07-31","Nach der Blüte zurückschneiden, oft Nachblüte."],
- ["teilen","03-25","04-30","Bei Bedarf teilen."]]),
-P("indianernessel","Indianernessel","Monarda didyma","Stauden","B","Sonne",3,"voll winterhart","Aromatisches Laub, quirlige Blüten im Hochsommer. Mehltaugefährdet bei Trockenheit.",[
- ["pflege","06-15","08-31","Gleichmäßig feucht halten, Mehltaublätter entfernen."],
- ["schnitt","03-01","03-31","Bodennah zurückschneiden."],
- ["teilen","04-01","04-30","Alle 3 Jahre teilen, die Mitte verkahlt."]]),
-P("sonnenbraut","Sonnenbraut","Helenium","Stauden","B","Sonne",3,"voll winterhart","Kupfer-, Rot- und Gelbtöne im Spätsommer.",[
- ["pflege","05-20","06-10","Um ein Drittel einkürzen, macht sie standfest (optional)."],
- ["schnitt","03-01","03-31","Bodennah zurückschneiden."],
- ["teilen","04-01","04-30","Alle 3 Jahre teilen."]]),
-P("polsterphlox","Polsterphlox","Phlox subulata","Stauden","B","Sonne",1,"voll winterhart","Blütenteppiche im April und Mai für Steingarten und Mauerkronen.",[
- ["schnitt","05-20","06-15","Nach der Blüte um ein Drittel einkürzen, hält die Polster dicht."]]),
-P("blaukissen","Blaukissen","Aubrieta","Stauden","B","Sonne",1,"voll winterhart","Violette Polster im Frühling, ideal für Mauern.",[
- ["schnitt","05-15","06-15","Nach der Blüte kräftig einkürzen, sonst verkahlt es."]]),
-P("schleifenblume","Immergrüne Schleifenblume","Iberis sempervirens","Stauden","B","Sonne",1,"voll winterhart","Weiße Polster im April und Mai, wintergrün.",[
- ["schnitt","05-25","06-20","Nach der Blüte um ein Drittel zurückschneiden."]]),
-P("farn","Wurmfarn","Dryopteris filix-mas","Stauden","L","Schatten",2,"voll winterhart","Robuster heimischer Farn für Schattenplätze.",[
- ["schnitt","03-01","04-10","Alte Wedel bodennah abschneiden, bevor die neuen sich entrollen."]]),
-P("lavendelheide","Lavendelheide","Pieris japonica","Sträucher","B","Halbschatten",2,"winterhart","Immergrün mit roten Austrieben und Blütenrispen im Frühling. Saurer Boden nötig.",[
- ["pflege","05-01","05-31","Verblühtes ausschneiden."],
- ["schutz","12-01","02-28","Vor Wintersonne schützen."]]),
-P("blauschwingel","Blauschwingel","Festuca glauca","Gräser","L","Sonne",1,"voll winterhart","Kompakte blaue Horste für trockene, sonnige Plätze.",[
- ["pflege","03-15","04-15","Abgestorbene Halme mit den Fingern auskämmen, nicht zurückschneiden."],
- ["teilen","04-01","04-30","Alle 3 Jahre teilen, sonst verkahlt die Mitte."]]),
-P("federgras","Federgras / Engelshaar","Stipa tenuissima","Gräser","L","Sonne",1,"winterhart","Feine, im Wind wogende Halme. Kurzlebig, sät sich aus.",[
- ["pflege","03-15","04-15","Alte Halme auskämmen, nicht zurückschneiden."]]),
-P("reitgras","Reitgras 'Karl Foerster'","Calamagrostis × acutiflora","Gräser","L","Sonne",2,"voll winterhart","Straff aufrecht, sehr früh im Austrieb, steht den ganzen Winter.",[
- ["schnitt","02-15","03-15","Früher als andere Gräser auf 10–15 cm zurückschneiden, es treibt schon im März."]]),
-P("japanwaldgras","Japan-Waldgras","Hakonechloa macra","Gräser","L","Halbschatten",2,"winterhart","Überhängende, oft goldgelbe Halme, schön im Halbschatten und im Topf.",[
- ["schnitt","03-15","04-15","Bodennah zurückschneiden."],
- ["schutz","11-01","11-30","Im Topf frostgeschützt stellen."]]),
-
-/* ---- Erweiterung: Zwiebeln & Knollen ---- */
-P("schneegloeckchen","Schneeglöckchen","Galanthus nivalis","Zwiebeln & Knollen","W","Halbschatten",2,"voll winterhart","Erste Blüte des Jahres, verwildert unter Gehölzen. Lässt sich am besten im grünen Zustand teilen.",[
- ["teilen","03-01","04-10","Direkt nach der Blüte mit Laub teilen und sofort wieder einsetzen (gelingt besser als trockene Zwiebeln)."],
- ["pflanzen","09-15","10-31","Trockene Zwiebeln 5–8 cm tief setzen, möglichst früh im Herbst."]]),
-P("traubenhyazinthe","Traubenhyazinthe","Muscari armeniacum","Zwiebeln & Knollen","W","Sonne",1,"voll winterhart","Blaue Blütentrauben im April, verwildert leicht.",[
- ["pflanzen","09-01","10-31","5–8 cm tief in Gruppen setzen."],
- ["teilen","06-15","07-31","Zu dichte Horste nach dem Einziehen teilen."]]),
-P("hyazinthe","Hyazinthe","Hyacinthus orientalis","Zwiebeln & Knollen","W","Sonne",1,"winterhart","Stark duftend im April. Blütenstand wird in den Folgejahren lockerer.",[
- ["pflanzen","09-15","11-10","15 cm tief setzen, Handschuhe tragen (Zwiebel reizt die Haut)."],
- ["pflege","04-25","06-10","Verblühtes abschneiden, Laub einziehen lassen."]]),
-P("lilie","Gartenlilie","Lilium (Asiatische und Orientalische Hybriden)","Zwiebeln & Knollen","B","Sonne",2,"winterhart","Kopf in der Sonne, Fuß im Schatten. Rote Lilienhähnchen fressen Blätter und Knospen.",[
- ["pflanzen","03-15","04-30","Zwiebeln 15–20 cm tief in durchlässigen Boden setzen, bei Lehm Sand unterlegen."],
- ["pflege","04-15","07-15","Lilienhähnchen (leuchtend rote Käfer) und ihre Larven täglich absammeln."],
- ["duengen","04-15","06-15","Kaliumbetonter Blühdünger."],
- ["pflege","08-01","09-15","Verblühtes abschneiden, Stängel stehen lassen, bis er gelb ist."]]),
-P("kaiserkrone","Kaiserkrone","Fritillaria imperialis","Zwiebeln & Knollen","W","Sonne",1,"winterhart","Imposante Blütenkrone im April. Der Geruch soll Wühlmäuse vertreiben.",[
- ["pflanzen","08-15","09-30","20 cm tief und leicht schräg setzen, damit kein Wasser in der Zwiebelmitte steht. Sand unterlegen."],
- ["pflege","05-01","06-30","Verblühtes abschneiden, Laub einziehen lassen."]]),
-P("gladiole","Gladiole","Gladiolus","Zwiebeln & Knollen","B","Sonne",2,"nicht winterhart","Hohe Blütenähren im Sommer. Knollen werden frostfrei überwintert.",[
- ["auspflanzen","04-20","05-31","Knollen 10–15 cm tief setzen, gestaffelt alle 2 Wochen für lange Blütezeit."],
- ["schutz","10-01","10-31","Wenn das Laub gelb wird, Knollen ausgraben, Laub abschneiden, trocknen und kühl und trocken lagern."]]),
-P("canna","Blumenrohr","Canna indica","Zwiebeln & Knollen","B","Sonne",3,"nicht winterhart","Tropisch wirkend mit großen Blättern und leuchtenden Blüten. Starkzehrer.",[
- ["auspflanzen","05-15","06-05","Nach den Eisheiligen auspflanzen, im März im Haus vortreiben ist möglich."],
- ["duengen","06-01","08-31","Alle 2 Wochen Flüssigdünger, viel gießen."],
- ["schutz","10-15","11-10","Nach dem ersten leichten Frost Stängel auf 15 cm kürzen, Rhizome ausgraben, in trockener Erde frostfrei lagern."]]),
-P("schneestolz","Schneestolz","Scilla luciliae (Chionodoxa)","Zwiebeln & Knollen","W","Sonne",1,"voll winterhart","Sternblüten in Blau im März, verwildert gut im Rasen und unter Gehölzen.",[
- ["pflanzen","09-01","10-31","5–8 cm tief in Gruppen setzen."]]),
-
-/* ---- Erweiterung: Sommerblumen ---- */
-P("zinnie","Zinnie","Zinnia elegans","Sommerblumen","B","Sonne",2,"einjährig","Leuchtende Schnittblumen von Juli bis Frost. Je mehr geschnitten wird, desto mehr blüht.",[
- ["aussaat","05-15","06-10","Nach den Eisheiligen direkt ins Beet säen, 1 cm tief, später auf 25 cm vereinzeln."],
- ["pflege","07-01","10-15","Laufend Blüten schneiden oder Verblühtes entfernen."]]),
-P("kosmee","Schmuckkörbchen / Kosmee","Cosmos bipinnatus","Sommerblumen","B","Sonne",1,"einjährig","Luftige Blüten bis zum Frost, mager halten, sonst nur Laub.",[
- ["aussaat","05-10","06-05","Direkt ins Beet säen, kaum düngen."],
- ["pflege","07-15","10-15","Verblühtes abschneiden."]]),
-P("sonnenblume","Sonnenblume","Helianthus annuus","Sommerblumen","F","Sonne",2,"einjährig","Einjährig, Vogelfutter im Herbst. Junge Pflanzen vor Schnecken schützen.",[
- ["aussaat","04-25","05-31","2–3 cm tief direkt säen, 40 cm Abstand."],
- ["pflege","05-15","06-30","Junge Pflanzen vor Schnecken schützen, hohe Sorten anbinden."]]),
-P("ringelblume","Ringelblume","Calendula officinalis","Sommerblumen","B","Sonne",1,"einjährig","Unkomplizierte Heil- und Gartenpflanze, sät sich selbst aus.",[
- ["aussaat","03-25","05-15","Direkt ins Beet säen."],
- ["pflege","06-15","09-30","Verblühtes abschneiden, Blüten für Salbe ernten."]]),
-P("kapuzinerkresse","Kapuzinerkresse","Tropaeolum majus","Sommerblumen","B","Sonne",2,"einjährig","Rankt oder kriecht, Blüten und Blätter sind essbar. Lockt Blattläuse weg von anderen Pflanzen.",[
- ["aussaat","05-10","06-05","2 cm tief direkt säen, nicht düngen."],
- ["ernte","06-15","10-15","Blüten und junge Blätter für Salat ernten."]]),
-P("tagetes","Studentenblume","Tagetes patula","Sommerblumen","B","Sonne",2,"einjährig","Robuster Dauerblüher, wirkt gegen Nematoden im Boden. Schnecken mögen sie sehr.",[
- ["auspflanzen","05-15","06-10","Nach den Eisheiligen pflanzen."],
- ["pflege","06-15","10-01","Verblühtes auszupfen."]]),
-P("fleissigeslieschen","Fleißiges Lieschen","Impatiens walleriana","Sommerblumen","B","Schatten",3,"einjährig","Dauerblüher für Schattenkästen und -beete.",[
- ["auspflanzen","05-15","06-10","Nach den Eisheiligen in den Schatten pflanzen."],
- ["duengen","06-01","09-15","Alle 2 Wochen Flüssigdünger."]]),
-P("begonie","Eisbegonie / Knollenbegonie","Begonia","Sommerblumen","B","Halbschatten",2,"nicht winterhart","Blüht bis zum Frost im Halbschatten. Knollenbegonien lassen sich überwintern.",[
- ["auspflanzen","05-15","06-10","Nach den Eisheiligen pflanzen."],
- ["duengen","06-01","09-15","Alle 2 Wochen Blühdünger."],
- ["schutz","10-01","10-20","Knollenbegonien vor Frost ausgraben, trocknen und bei 8–10 °C in trockenem Torfersatz lagern."]]),
-P("verbene","Verbene","Verbena-Hybriden / Verbena bonariensis","Sommerblumen","B","Sonne",1,"einjährig","Hängend für Kästen oder als hohe Patagonische Verbene im Beet, Schmetterlingsmagnet.",[
- ["auspflanzen","05-15","06-10","Nach den Eisheiligen pflanzen."],
- ["pflege","07-01","09-30","Verblühtes regelmäßig entfernen."]]),
-P("loewenmaeulchen","Löwenmäulchen","Antirrhinum majus","Sommerblumen","B","Sonne",2,"einjährig","Bunte Blütenkerzen, vertragen leichten Frost.",[
- ["auspflanzen","04-25","05-31","Vorgezogene Pflanzen setzen, leichte Fröste machen ihnen wenig."],
- ["schnitt","07-15","08-10","Nach der ersten Blüte um ein Drittel einkürzen, dann zweite Blüte."]]),
-
-/* ---- Erweiterung: Kübelpflanzen ---- */
-P("fuchsie","Fuchsie","Fuchsia-Hybriden","Kübelpflanzen","B","Halbschatten",3,"nicht winterhart (außer Freilandfuchsien)","Hängende Blüten von Mai bis Frost, ideal im Halbschatten.",[
- ["auspflanzen","05-15","06-05","Nach den Eisheiligen ins Freie."],
- ["duengen","05-20","08-31","Wöchentlich Flüssigdünger."],
- ["schutz","10-10","10-31","Vor Frost einräumen, um die Hälfte zurückschneiden, hell und kühl (5–10 °C) oder dunkel bei 5 °C überwintern."]]),
-P("engelstrompete","Engelstrompete","Brugmansia","Kübelpflanzen","B","Sonne",3,"nicht winterhart","Riesige duftende Trompetenblüten. Stark giftig. Großer Wasser- und Nährstoffbedarf.",[
- ["auspflanzen","05-15","06-05","Nach den Eisheiligen ins Freie, windgeschützt."],
- ["duengen","05-20","08-31","Zweimal pro Woche düngen, im Sommer täglich gießen."],
- ["schutz","10-10","10-31","Vor Frost auf 50–80 cm über der Gabelung zurückschneiden und hell bei 8–12 °C oder dunkel bei 5 °C überwintern."]]),
-P("agapanthus","Schmucklilie / Agapanthus","Agapanthus","Kübelpflanzen","B","Sonne",2,"bedingt winterhart","Blaue Blütenbälle im Sommer. Blüht am besten, wenn der Topf eng ist.",[
- ["auspflanzen","04-20","05-20","Ab Ende April ins Freie, bei Spätfrost schützen."],
- ["duengen","05-01","07-31","Alle 2 Wochen Kübelpflanzendünger, ab August nicht mehr."],
- ["schutz","10-20","11-15","Hell und kühl (5–10 °C) überwintern, kaum gießen. Laubabwerfende Sorten auch dunkel."]]),
-P("margeritenstamm","Strauchmargerite","Argyranthemum frutescens","Kübelpflanzen","B","Sonne",3,"nicht winterhart","Weißer oder rosa Dauerblüher im Kübel, oft als Stämmchen.",[
- ["auspflanzen","05-01","05-31","Ab Mai ins Freie, verträgt leichten Frost kurz."],
- ["duengen","05-15","08-31","Wöchentlich Flüssigdünger, viel gießen."],
- ["schnitt","07-15","08-10","Nach dem ersten Blütenflor um ein Drittel einkürzen."],
- ["schutz","10-10","10-31","Hell bei 5–10 °C überwintern."]]),
-P("wandelroeschen","Wandelröschen","Lantana camara","Kübelpflanzen","B","Sonne",2,"nicht winterhart","Blüten wechseln die Farbe beim Aufblühen. Giftig.",[
- ["schnitt","03-01","03-31","Vor dem Ausräumen um die Hälfte zurückschneiden."],
- ["duengen","05-15","08-31","Wöchentlich Flüssigdünger."],
- ["schutz","10-05","10-31","Hell bei 8–12 °C überwintern."]]),
-P("zitrone","Zitronenbäumchen","Citrus limon","Kübelpflanzen","F","Sonne",2,"nicht winterhart","Blüht und fruchtet gleichzeitig. Mag kalkarmes Wasser und gleichmäßige Feuchte.",[
- ["auspflanzen","05-01","05-31","Ab Mai ins Freie, langsam an die Sonne gewöhnen."],
- ["duengen","04-01","09-30","Wöchentlich Zitrusdünger."],
- ["schnitt","03-01","03-31","Vor dem Austrieb leicht auslichten."],
- ["schutz","10-10","11-05","Bei unter 5 °C einräumen, hell bei 5–12 °C überwintern."]]),
-P("hortensie-topf","Hortensie im Kübel","Hydrangea macrophylla (Topf)","Kübelpflanzen","B","Halbschatten",3,"im Topf frostempfindlich","Wie die Bauernhortensie, im Topf aber stärker frostgefährdet und durstiger.",[
- ["duengen","04-01","07-31","Alle 2 Wochen Hortensiendünger."],
- ["pflege","05-15","09-15","Täglich gießen, nie austrocknen lassen."],
- ["schutz","11-01","11-30","Kübel einpacken und geschützt stellen oder hell und frostfrei bei 2–8 °C überwintern."]]),
-P("buchskugel-topf","Buchs- oder Ilexkugel im Topf","Buxus / Ilex crenata","Kübelpflanzen","L","Halbschatten",2,"winterhart, Topf schützen","Klassische Form im Topf. Ilex crenata ist die zünslerfreie Alternative zu Buchs.",[
- ["schnitt","05-25","06-25","Formschnitt bei bedecktem Himmel."],
- ["duengen","04-01","05-15","Langzeitdünger."],
- ["schutz","12-01","02-28","Topf einpacken, an frostfreien Tagen gießen."]]),
-
-/* ---- Erweiterung: Kräuter ---- */
-P("oregano","Oregano","Origanum vulgare","Kräuter","L","Sonne",1,"voll winterhart","Würzkraut und Bienenweide, mag es trocken und mager.",[
- ["ernte","06-01","08-31","Kurz vor oder während der Blüte ernten, dann ist das Aroma am stärksten."],
- ["schnitt","03-15","04-15","Alte Triebe bodennah abschneiden."]]),
-P("zitronenmelisse","Zitronenmelisse","Melissa officinalis","Kräuter","L","Halbschatten",2,"voll winterhart","Erfrischendes Aroma, sät sich stark aus.",[
- ["ernte","05-01","06-30","Vor der Blüte ernten."],
- ["schnitt","06-25","07-15","Kräftig zurückschneiden, bevor sie blüht und sich aussät. Treibt frisch nach."]]),
-P("basilikum","Basilikum","Ocimum basilicum","Kräuter","L","Sonne",2,"einjährig, kälteempfindlich","Braucht Wärme. Unter 10 °C leidet er.",[
- ["auspflanzen","05-20","06-15","Erst bei warmen Nächten ins Freie."],
- ["ernte","06-15","09-15","Immer ganze Triebspitzen über einem Blattpaar abschneiden, nicht einzelne Blätter."]]),
-P("liebstoeckel","Liebstöckel","Levisticum officinale","Kräuter","L","Halbschatten",2,"voll winterhart","Maggikraut, wird groß. Eine Pflanze reicht.",[
- ["ernte","05-01","08-31","Junge Blätter laufend ernten."],
- ["schnitt","06-25","07-15","Blütenstängel abschneiden, damit die Blätter zart bleiben."]]),
-P("petersilie","Petersilie","Petroselinum crispum","Kräuter","L","Halbschatten",3,"zweijährig","Keimt langsam (3–4 Wochen). Nicht nach sich selbst oder anderen Doldenblütlern säen.",[
- ["aussaat","04-01","05-31","Direkt säen, bis zur Keimung feucht halten."],
- ["ernte","06-01","11-15","Äußere Stängel bodennah ernten, Herz stehen lassen."]]),
-
-/* ---- Erweiterung: Obst ---- */
-P("birnbaum","Birnbaum","Pyrus communis","Obst","F","Sonne",2,"voll winterhart","Wächst steiler als der Apfel. Gitterrost (orange Flecken) kommt von Wacholder in der Nähe.",[
- ["schnitt","01-15","03-15","Winterschnitt an frostfreien Tagen: steile Triebe flacher binden oder entfernen, Krone auslichten."],
- ["schnitt","07-15","08-15","Sommerschnitt: Wasserschosse entfernen."],
- ["ernte","08-15","10-15","Pflücken, wenn sich die Frucht leicht vom Zweig löst. Lagerbirnen nachreifen lassen."],
- ["duengen","03-15","04-30","Kompost auf die Baumscheibe."]]),
-P("heidelbeere","Kulturheidelbeere","Vaccinium corymbosum","Obst","F","Sonne",3,"voll winterhart","Braucht sauren Boden (pH 4–5), am besten im Hochbeet oder Kübel mit Moorbeeterde. Mit Regenwasser gießen.",[
- ["duengen","04-01","05-31","Rhododendron- oder Heidelbeerdünger, nie Kalk oder Kompost."],
- ["ernte","07-01","08-31","Mehrmals durchpflücken, nur vollständig blaue Beeren."],
- ["schnitt","02-15","03-31","Älteste, vergreiste Triebe bodennah entfernen, ab dem 4. Standjahr."]]),
-P("stachelbeere","Stachelbeere","Ribes uva-crispa","Obst","F","Sonne",2,"voll winterhart","Mehltauresistente Sorten wählen. Trägt am 1- bis 3-jährigen Holz.",[
- ["ernte","06-20","07-31","Für Kuchen grün, zum Naschen vollreif ernten."],
- ["schnitt","07-20","08-31","Nach der Ernte alte Triebe bodennah entfernen, Strauch luftig halten."],
- ["duengen","03-15","04-15","Beerendünger, Mulch."]]),
-P("brombeere","Brombeere","Rubus fruticosus (Kultursorten)","Obst","F","Sonne",2,"winterhart","Trägt an den Ruten des Vorjahres. Dornenlose Sorten sind angenehmer.",[
- ["ernte","07-20","09-30","Beeren ernten, wenn sie tiefschwarz sind und sich leicht lösen."],
- ["schnitt","09-15","10-31","Abgetragene Ruten bodennah abschneiden, 6–8 neue Ruten am Gerüst anbinden."],
- ["duengen","03-15","04-30","Beerendünger und Mulch."]]),
-P("feige","Feige","Ficus carica","Obst","F","Sonne",2,"bedingt winterhart","An warmer Hauswand im Rheintal möglich, im Kübel sicherer. Robuste Sorten wie 'Brown Turkey'.",[
- ["schnitt","03-15","04-15","Erfrorene Triebe entfernen, Krone auslichten."],
- ["ernte","08-15","10-15","Ernten, wenn die Frucht weich ist und am Stiel leicht hängt."],
- ["schutz","11-01","11-30","Im Beet mit Vlies und Laub am Fuß schützen, Kübel kühl und frostfrei einräumen."]]),
-P("rhabarber","Rhabarber","Rheum rhabarbarum","Obst","L","Sonne",3,"voll winterhart","Starkzehrer. Nach Johanni (24. Juni) nicht mehr ernten, damit er sich erholt.",[
- ["ernte","04-15","06-24","Stiele herausdrehen, nicht abschneiden. Höchstens ein Drittel der Stiele auf einmal."],
- ["pflege","05-01","06-30","Blütenstängel früh ausbrechen."],
- ["duengen","07-01","07-31","Nach der Ernte kräftig mit Kompost oder Mist versorgen."],
- ["teilen","10-01","11-15","Alle 8–10 Jahre teilen und an neuen Platz setzen."]]),
-P("weinrebe","Weinrebe (Tafeltraube)","Vitis vinifera","Obst","F","Sonne",2,"winterhart","Pilzwiderstandsfähige Sorten (PIWI) brauchen kaum Pflanzenschutz.",[
- ["schnitt","01-15","03-15","Winterschnitt: Fruchtruten auf 2 Augen (Zapfen) oder 6–8 Augen (Strecker) kürzen."],
- ["schnitt","06-01","07-31","Sommerschnitt: Geiztriebe ausbrechen, Triebe 2–3 Blätter nach der letzten Traube einkürzen."],
- ["ernte","09-01","10-15","Ernten, wenn die Kerne braun sind und die Beeren süß."]]),
-
-/* ---- Erweiterung: Bäume ---- */
-P("zierkirsche","Japanische Zierkirsche","Prunus serrulata","Bäume","B","Sonne",2,"voll winterhart","Üppige Blüte im April. Schnittwunden heilen im Sommer am besten.",[
- ["schnitt","07-01","08-15","Nur bei Bedarf nach der Blüte im Sommer auslichten."],
- ["duengen","03-15","04-15","Kompost auf die Baumscheibe."]]),
-P("zierapfel","Zierapfel","Malus (Zierformen)","Bäume","B","Sonne",2,"voll winterhart","Blüte im Mai, kleine Äpfel als Vogelfutter bis in den Winter.",[
- ["schnitt","01-15","03-15","Bei Bedarf Krone auslichten, Wasserschosse entfernen."],
- ["duengen","03-15","04-15","Kompost auf die Baumscheibe."]]),
-P("kugelahorn","Kugelahorn","Acer platanoides 'Globosum'","Bäume","L","Sonne",2,"voll winterhart","Bleibt kompakt rund, gut für kleine Gärten.",[
- ["schnitt","08-01","09-15","Bei Bedarf im Spätsommer einkürzen. Im Frühjahr blutet er stark."]]),
-P("kugelrobinie","Kugelrobinie","Robinia pseudoacacia 'Umbraculifera'","Bäume","L","Sonne",1,"voll winterhart","Hitzeverträglicher Kugelbaum. Holz ist bruchgefährdet, alle paar Jahre einkürzen.",[
- ["schnitt","02-01","03-15","Alle 3–5 Jahre die Krone kräftig einkürzen (Kopfschnitt), sie bleibt sonst nicht rund."]]),
-P("holunder","Holunder","Sambucus nigra","Sträucher","F","Halbschatten",2,"voll winterhart","Heimischer Großstrauch, Blüten für Sirup, Beeren gekocht für Gelee (roh giftig).",[
- ["ernte","05-25","06-25","Blütendolden an sonnigen Vormittagen ernten."],
- ["ernte","08-20","09-30","Beerendolden ernten, wenn alle Beeren schwarz sind."],
- ["schnitt","01-15","03-15","Alte Triebe bodennah entfernen, junge kräftige Triebe stehen lassen."]])
-];
-const CAT=Object.fromEntries(CATALOG.map(c=>[c.id,c]));
+const INDOOR_CATS=["Zimmerpflanzen","Blühende Zimmerpflanzen","Sukkulenten & Kakteen"];
+const CATS=["Rosen","Sträucher","Hecken","Stauden","Gräser","Zwiebeln & Knollen","Sommerblumen","Kübelpflanzen","Kletterpflanzen","Kräuter","Obst","Bäume","Rasen",...INDOOR_CATS];
+const {CATALOG,CAT}=GM;
 
 /* Glyphen je Kategorie */
 function glyph(cat,size=28){
@@ -1031,6 +484,9 @@ function glyph(cat,size=28){
     "Kübelpflanzen":`<path d="M9 19h14l-2 10H11l-2-10Z" ${sf} ${a}/><path d="M16 19V11M16 13c-3 0-5-2-5.5-4.5 3 0 5 2 5.5 4.5Zm0-2c2.5 0 4.5-1.8 5-4-2.7 0-4.5 1.8-5 4Z" ${a}/><circle cx="16" cy="7" r="2.3" ${bl}/>`,
     "Sommerblumen":`<path d="M16 29V17M16 24c-3 0-5-1.5-6-4 3 0 5 1.5 6 4Z" ${a}/><g ${bl}><ellipse cx="16" cy="6.5" rx="2.6" ry="4"/><ellipse cx="16" cy="17.5" rx="2.6" ry="4" opacity=".55"/><ellipse cx="10.5" cy="12" rx="4" ry="2.6"/><ellipse cx="21.5" cy="12" rx="4" ry="2.6"/></g><circle cx="16" cy="12" r="2.8" fill="var(--el-F)"/>`,
     "Bäume":`<circle cx="16" cy="12" r="8.5" ${sf} ${a}/><path d="M16 29V17M16 21l-3.5-3.5M16 19l3-3" ${a}/><circle cx="12.5" cy="10" r="1.3" ${bl}/><circle cx="19" cy="8.5" r="1.3" ${bl}/><circle cx="18" cy="14" r="1.3" ${bl}/>`,
+    "Zimmerpflanzen":`<path d="M10 22h12l-1.5 7h-9L10 22Z" ${sf} ${a}/><path d="M16 22v-6" ${a}/><path d="M16 16c-1-6-5-9-10-9 0 5 4 9 10 9Z" ${sf} ${a}/><path d="M16 14c.5-5 4-8 9-8 0 4.5-3.5 8-9 8Z" ${sf} ${a}/><path d="M9.5 10.5l2.5 2M12 9l1.5 2.5M21 9.5l-2 2" ${a}/>`,
+    "Blühende Zimmerpflanzen":`<path d="M10 23h12l-1.5 6h-9L10 23Z" ${sf} ${a}/><path d="M13 23c0-6 1-11 6-15" ${a}/><path d="M13 23c-3-1-4.5-3-5-5.5 3 .3 4.5 2.3 5 5.5Z" ${sf} ${a}/><g ${bl}><circle cx="19" cy="8" r="2.6"/><circle cx="23" cy="11.5" r="2.3" opacity=".85"/><circle cx="16.5" cy="13" r="2.1" opacity=".7"/></g>`,
+    "Sukkulenten & Kakteen":`<path d="M9 23h14l-1.5 6h-11L9 23Z" ${sf} ${a}/><path d="M14 23V9a2 2 0 0 1 4 0v14M14 17h-2.5a1.5 1.5 0 0 1-1.5-1.5V13M18 15h2.5a1.5 1.5 0 0 0 1.5-1.5V11" ${a}/><circle cx="16" cy="6" r="1.4" ${bl}/>`,
     "Rasen":`<path d="M4 27h24" ${a}/><path d="M6 27l1-7 1 7M10 27l1.5-9 1.5 9M15 27l1-6 1 6M19 27l1.5-8 1.5 8M24 27l1-6 1 6" ${a}/>`,
   }[cat]||"";
   return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">${g}</svg>`;
@@ -1052,7 +508,8 @@ const TIPS={1:["Schnee von Hecken und Immergrünen abschütteln, damit Äste nic
 12:["Kübel im Winterquartier kontrollieren, mäßig gießen, auf Schädlinge achten.","Samenstände stehen lassen: Futter für Vögel."]};
 
 /* ---------- Zustand und Speicher (Supabase) ---------- */
-const S={zones:[],plantings:[],done:{},members:[],ready:{zones:false,plantings:false}};
+const CFG=window.GARTENMOND_CONFIG||{};
+const S={zones:[],plantings:[],done:{},members:[],watering:[],people:[],wx:null,wxErr:false,ready:{zones:false,plantings:false}};
 let sb=null, booted=false;
 let me={id:null,email:"",role:null,canZones:false,canPlants:false,local:false};
 const ROLES={
@@ -1066,8 +523,10 @@ const MAP={
              from:r=>({id:r.id,zoneId:r.zone_id,cat:r.cat,count:r.count,status:r.status,note:r.note,added:r.added})},
   done:{to:d=>({pid:d.pid,tid:d.tid,y:d.y,date:d.date,skipped:d.skipped}),
         from:r=>({id:r.id,pid:r.pid,tid:r.tid,y:r.y,date:r.date,skipped:r.skipped})},
-  members:{to:d=>({role:d.role}),from:r=>({id:r.email,email:r.email,role:r.role,seen:r.last_seen})}};
-const PK=col=>col==="members"?"email":"id";
+  members:{to:d=>({role:d.role}),from:r=>({id:r.email,email:r.email,role:r.role,seen:r.last_seen})},
+  watering:{to:d=>({zone_id:d.zoneId,at:d.at,by_name:d.by,fert:d.fert}),from:r=>({id:r.id,zoneId:r.zone_id,at:r.at,by:r.by_name,fert:!!r.fert})},
+  people:{to:()=>({}),from:r=>({id:r.name,name:r.name})}};
+const PK=col=>col==="members"?"email":col==="people"?"name":"id";
 const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==undefined));
 const api={
   async set(col,id,data){const row=clean(MAP[col].to(data));row[PK(col)]=id;
@@ -1077,18 +536,24 @@ const api={
   async del(col,id){const {data,error}=await sb.from(col).delete().eq(PK(col),id).select();
     if(error)throw error;if(!data||!data.length)throw {code:"rls"};await load(col)}};
 async function load(col){
-  const {data,error}=await sb.from(col).select("*");
+  let q=sb.from(col).select("*");
+  if(col==="watering") q=q.gte("at",new Date(Date.now()-60*DAY).toISOString()).order("at",{ascending:false}).limit(2000);
+  const {data,error}=await q;
   if(error){console.warn(col,error);return}
   apply(col,data.map(MAP[col].from));
 }
-const loadAll=()=>Promise.all(["zones","plantings","done","members"].map(load));
+const loadAll=()=>Promise.all(["zones","plantings","done","members","watering","people"].map(load));
 function apply(col,rows){
   if(col==="zones"){S.zones=rows.sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(b.name));S.ready.zones=true}
   else if(col==="plantings"){S.plantings=rows;S.ready.plantings=true}
   else if(col==="done"){S.done=Object.fromEntries(rows.map(r=>[r.id,r]))}
   else if(col==="members"){S.members=rows.sort((a,b)=>a.email.localeCompare(b.email))}
+  else if(col==="watering"){S.watering=rows}
+  else if(col==="people"){S.people=rows.sort((a,b)=>a.name.localeCompare(b.name))}
   if(booted) render();
 }
+const whoAmI=()=>{const n=LS.get("person","");return S.people.some(p=>p.name===n)?n:""};
+const wState=()=>GM.watering({zones:S.zones,plantings:S.plantings,log:S.watering,wx:S.wx});
 async function guard(p,okMsg){
   try{await p; if(okMsg) toast(okMsg); return true}
   catch(e){
@@ -1098,13 +563,14 @@ async function guard(p,okMsg){
 }
 
 /* ---------- UI-Zustand ---------- */
-const UI={tab:"plan",range:LS.get("range","30"),from:dkey(TODAY),to:dkey(addD(TODAY,30)),zoneF:"all",typeF:"all",open:new Set(),zone:null,catQ:"",catC:"Alle",calM:new Date(TODAY.getFullYear(),TODAY.getMonth(),1),calSel:dkey(TODAY)};
+const UI={tab:"giessen",push:"unknown",range:LS.get("range","30"),from:dkey(TODAY),to:dkey(addD(TODAY,30)),zoneF:"all",typeF:"all",open:new Set(),zone:null,catQ:"",catC:"Alle",calM:new Date(TODAY.getFullYear(),TODAY.getMonth(),1),calSel:dkey(TODAY)};
 const TABS=[
   ["plan","Plan",'<path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ["giessen","Gießen",'<path d="M5 10h9v8.5a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 5 18.5V10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 12.5 19.5 8M18 6.5l3 3M7.5 10V7.5A2.5 2.5 0 0 1 10 5h1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'],
   ["zonen","Zonen",'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 13c0-2.5 1.5-4 3.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'],
   ["katalog","Katalog",'<path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5Z M17 7.5h2V20h-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M11 15c0-3 1.5-5 4-5.5 0 2.8-1.5 4.8-4 5.5Zm0 0c-2-.2-3-1.4-3.3-3 2 .1 3 1.2 3.3 3Z" fill="currentColor"/>'],
   ["mond","Mond",'<path d="M15 4a8 8 0 1 0 5 13.8A7 7 0 0 1 15 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
-  ["team","Team",'<circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.7-3 3-4.6 5.5-4.6s4.8 1.6 5.5 4.6M14.5 15c2.8-.4 5 .9 6 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'],
+  ["team","Haushalt",'<circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.7-3 3-4.6 5.5-4.6s4.8 1.6 5.5 4.6M14.5 15c2.8-.4 5 .9 6 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'],
 ];
 function nav(){
   const h=TABS.map(([id,l,i])=>`<button data-tab="${id}" ${UI.tab===id?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><span>${l}</span></button>`).join("");
@@ -1154,21 +620,26 @@ function buildPlan(){
   items.sort((a,b)=>a.best.d-b.best.d||a.z.name.localeCompare(b.z.name));
   return {items,rs,re};
 }
-const groupOf=t=>({auspflanzen:"pflanzen",teilen:"pflanzen",aussaat:"ernte"}[t]||t);
+const groupOf=t=>({auspflanzen:"pflanzen",teilen:"pflanzen",umtopfen:"pflanzen",aussaat:"ernte"}[t]||t);
 
 /* ---------- Render ---------- */
 function render(){
   nav();
   const v=$("#view");
-  const views={plan:vPlan,zonen:vZonen,katalog:vKatalog,mond:vMond,team:vTeam};
+  const views={plan:vPlan,giessen:vGiessen,zonen:vZonen,katalog:vKatalog,mond:vMond,team:vTeam};
   v.innerHTML=(views[UI.tab]||vPlan)();
   if(UI.tab==="katalog") renderCatList();
   renderMe();
 }
 function renderMe(){
-  const el=$("#mechip"); if(!me.role){el.hidden=true;return}
+  const el=$("#mechip"); const n=whoAmI(); if(!booted||!n){el.hidden=true;return}
   el.hidden=false;
-  el.innerHTML=`<span class="ini">${esc((me.email||"?").slice(0,1).toUpperCase())}</span><span>${esc(ROLES[me.role].n)}</span>`;
+  el.innerHTML=`<span class="ini">${esc(n.slice(0,1).toUpperCase())}</span><span>${esc(n)}</span>`;
+}
+const DROP='<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.5 4.5 6 7.8 6 10.5a6 6 0 0 1-12 0c0-2.7 2.5-6 6-10.5Z" fill="currentColor"/></svg>';
+function dueChip(){
+  const n=wState().filter(r=>r.state==="due").length;
+  return n?`<div class="chips"><button class="chip due-link" data-go="giessen">${DROP}${n===1?"1 Bereich":n+" Bereiche"} heute gießen</button></div>`:"";
 }
 function hero(){
   const m=moon(TODAY), el=EL[m.el];
@@ -1180,6 +651,7 @@ function hero(){
       <h2>Heute ist <em>${el.n}</em>.</h2>
       <div class="sub">${esc(m.phase)} · ${m.asc?"aufsteigend":"absteigend"} · Mond in ${esc(m.sign)} · ${Math.round(m.illum*100)}&nbsp;% beleuchtet</div>
       <div class="chips">${gf.map(g=>`<span class="chip good">${esc(g)}</span>`).join("")}</div>
+      ${dueChip()}
     </div>
     <div class="hero-moon">${moonSVG(m,92)}</div>
   </section>`;
@@ -1254,12 +726,80 @@ function taskCard(it){
   </article>`;
 }
 
+/* Gießplan */
+function relTime(iso){
+  const d=new Date(iso), n=Math.round((sod(new Date())-sod(d))/DAY), t=d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  return n<=0?`heute ${t}`:n===1?`gestern ${t}`:n<7?`am ${fmt(d,{weekday:"long"})}`:`vor ${n} Tagen`;
+}
+function wxCard(){
+  const w=S.wx;
+  if(!w) return `<div class="wx"><div class="eyebrow">Wetter in Eschen</div><p class="muted" style="margin:0;font-size:14px">${S.wxErr?"Wetterdaten sind gerade nicht erreichbar. Draußen rechnet der Plan solange mit festen Abständen.":"Lade Wetterdaten …"}</p></div>`;
+  const ti=w.time.indexOf(dkey(TODAY)); if(ti<0) return "";
+  const sl=(arr,a,b)=>arr.slice(Math.max(0,a),b).reduce((x,y)=>x+y,0);
+  const r7=sl(w.rain,ti-7,ti), e7=sl(w.et0,ti-7,ti);
+  const idx=[]; for(let i=ti-7;i<=ti+3;i++) if(i>=0&&i<w.time.length) idx.push(i);
+  const max=Math.max(8,...idx.map(i=>w.rain[i]));
+  const bars=idx.map(i=>{const d=pkey(w.time[i]);const lab=fmt(d,{weekday:"short"}).replace(".","").slice(0,2);
+    return `<div class="wxb ${i>ti?"fc":""} ${i===ti?"today":""}" title="${esc(fLong(d))}: ${w.rain[i].toFixed(1)} mm Regen"><span class="num">${w.rain[i]>=0.5?Math.round(w.rain[i]):""}</span><i style="height:${Math.max(2,Math.round(w.rain[i]/max*50))}px"></i><b>${lab}</b></div>`}).join("");
+  return `<div class="wx">
+    <div class="wx-top"><div><div class="eyebrow">Wetter in Eschen · heute</div><div class="wx-big num">${Math.round(w.tmax[ti])}° <span class="muted" style="font-size:16px">/ ${Math.round(w.tmin[ti])}°</span></div></div>
+      <div class="wx-facts"><span><b class="num">${Math.round(r7)} mm</b> Regen in 7 Tagen</span><span><b class="num">${Math.round(e7)} mm</b> verdunstet</span><span><b class="num">${Math.round(w.rain[ti+1]||0)} mm</b> Regen morgen</span></div></div>
+    <div class="wx-bars" style="--n:${idx.length}" aria-label="Regen pro Tag in Millimetern">${bars}</div>
+    <div class="wx-legend muted">Regen pro Tag in mm, unterstrichen = heute, blass = Vorhersage. Wetterdaten: Open-Meteo</div>
+  </div>`;
+}
+function pillText(r){
+  if(r.state==="due") return r.dueIn<0?"Überfällig":"Heute gießen";
+  if(r.state==="ok") return r.dueIn==null?"Über 7 Tage":`In ${r.dueIn} Tagen`;
+  return {wait:"Kann warten",soon:"Morgen",done:"Gegossen",winter:"Winterruhe"}[r.state]||"";
+}
+function wCard(r){
+  const z=r.zone, n=r.plants.reduce((a,x)=>a+(x.p.count||1),0);
+  const last=r.last?`Zuletzt ${relTime(r.last.at)}${r.last.by?` von ${esc(r.last.by)}`:""}${r.last.fert?", mit Dünger":""}`:"Noch nie abgehakt";
+  const todayLog=S.watering.find(l=>l.zoneId===z.id&&dkey(new Date(l.at))===dkey(TODAY));
+  let acts="";
+  if(me.canPlants){
+    if(r.state==="done") acts=todayLog?`<button class="btn" data-unwater="${esc(todayLog.id)}">Rückgängig</button>`:"";
+    else acts=`<button class="btn ${r.state==="due"?"water":""}" data-water="${esc(z.id)}">${DROP}Gegossen</button>${r.fertSeason?`<button class="btn" data-water="${esc(z.id)}" data-fert="1">Mit Dünger gegossen</button>`:""}`;
+  }
+  const pct=Math.round((r.level||0)*100);
+  return `<article class="wcard s-${r.state}" style="--zc:${esc(z.color||"var(--accent)")}">
+    <div class="whead"><span class="zdot"></span><div style="min-width:0"><div class="eyebrow">${r.indoor?"Wohnung":`Garten · ${esc(z.kind||"")}`}</div><h3>${esc(z.name)}</h3></div><span class="wpill p-${r.state}">${pillText(r)}</span></div>
+    ${r.state!=="winter"?`<div class="wlevel" role="img" aria-label="${r.indoor?"Zeit seit dem letzten Gießen":"Wasserbedarf"}: ${pct} Prozent"><i style="width:${pct}%"></i></div>`:""}
+    <div class="wmeta">${last} · ${n} ${n===1?"Pflanze":"Pflanzen"}</div>
+    ${r.note?`<div class="wnote">${esc(r.note)}</div>`:""}
+    ${r.fert&&!["done","winter"].includes(r.state)?`<div><span class="chip fert">Diesmal Dünger ins Gießwasser</span></div>`:""}
+    ${acts?`<div class="wact">${acts}</div>`:""}
+    ${r.tips.length?`<details><summary>Gießtipps für die Pflanzen hier (${r.tips.length})</summary><ul>${r.tips.map(t=>`<li><strong>${esc(t.n)}:</strong> ${esc(t.t)}</li>`).join("")}</ul></details>`:""}
+  </article>`;
+}
+function vGiessen(){
+  const ws=wState(), who=whoAmI();
+  const g=st=>ws.filter(r=>st.includes(r.state));
+  const now=g(["due","wait"]), soon=g(["soon"]), done=g(["done"]), later=g(["ok"]), winter=g(["winter"]), empty=g(["empty"]);
+  const dueIds=ws.filter(r=>r.state==="due").map(r=>r.zone.id);
+  const sec=(t,arr,extra="")=>arr.length?`<div class="wsec"><div class="week-h"><h3>${t}</h3><span class="muted num">${arr.length}</span>${extra}</div><div class="wcards">${arr.map(wCard).join("")}</div></div>`:"";
+  let body;
+  if(!S.zones.length) body=`<div class="empty" style="margin-top:16px">${glyph("Zimmerpflanzen",44)}<h3>Noch keine Bereiche</h3><p>Legt unter „Zonen“ Bereiche im Garten oder Räume in der Wohnung an und setzt Pflanzen hinein.</p><button class="btn primary" data-go="zonen">Zu den Zonen</button></div>`;
+  else if(ws.every(r=>r.state==="empty")) body=`<div class="empty" style="margin-top:16px">${glyph("Zimmerpflanzen",44)}<h3>Noch keine Pflanzen</h3><p>Der Gießplan entsteht aus den Pflanzen in euren Bereichen. Setzt unter „Zonen“ die ersten Pflanzen aus dem Katalog ein.</p><button class="btn primary" data-go="zonen">Zu den Zonen</button></div>`;
+  else body=(now.length?sec("Jetzt gießen",now,dueIds.length>1&&me.canPlants?`<span class="spacer"></span><button class="linkbtn" data-waterall="${esc(dueIds.join(","))}">Alle als gegossen abhaken</button>`:""):`<div class="allgood">${DROP}Heute muss nichts gegossen werden.</div>`)
+    +sec("Morgen",soon)+sec("Heute erledigt",done)+sec("Später",later)
+    +(winter.length?`<details class="donebox"><summary>Winterruhe (${winter.length})</summary><div class="wcards" style="margin-top:10px">${winter.map(wCard).join("")}</div></details>`:"")
+    +(empty.length?`<p class="muted" style="font-size:13px;margin-top:14px">Ohne Pflanzen, daher nicht im Plan: ${empty.map(r=>esc(r.zone.name)).join(", ")}.</p>`:"");
+  return `<section class="block" style="margin-top:6px">
+    <div class="block-head"><h2>Gießplan</h2><span class="spacer"></span>${who?`<span class="whoami">Du bist <strong>${esc(who)}</strong><button class="linkbtn" data-go="team">wechseln</button></span>`:""}</div>
+    ${wxCard()}
+    ${body}
+    <div class="note" style="border-left-color:var(--water)"><strong>So rechnet der Plan.</strong> Draußen zählt er seit dem letzten Gießen, wie viel Wasser verdunstet und wie viel Regen in Eschen gefallen ist. Töpfe trocknen schneller aus als Beete, durstige Pflanzen schneller als genügsame. Drinnen gilt ein fester Rhythmus je Pflanze, im Winter länger. Die Fingerprobe in der Erde hat immer Vorrang.</div>
+  </section>`;
+}
+
 /* Zonen */
 const ZCOLORS=["#3B7547","#954F74","#A8731C","#4A6884","#7A5636"];
 function vZonen(){
   if(UI.zone){const z=S.zones.find(x=>x.id===UI.zone); if(z) return vZone(z); UI.zone=null}
   const cnt=id=>S.plantings.filter(p=>p.zoneId===id).reduce((a,p)=>a+(p.count||1),0);
-  const cards=S.zones.map(z=>{
+  const card=z=>{
     const ps=S.plantings.filter(p=>p.zoneId===z.id);
     const cats=[...new Set(ps.map(p=>CAT[p.cat]?.c).filter(Boolean))].slice(0,6);
     return `<button class="zone" data-zone="${esc(z.id)}" style="--zc:${esc(z.color||"var(--accent)")}">
@@ -1267,12 +807,14 @@ function vZonen(){
       <h3>${esc(z.name)}</h3>
       <div class="glyphs">${cats.length?cats.map(c=>glyph(c,28)).join(""):'<span class="muted" style="font-size:13px">Noch leer</span>'}</div>
       <div class="meta"><span class="chip">${esc(z.light||"Sonne")}</span><span class="chip num">${cnt(z.id)} ${cnt(z.id)===1?"Pflanze":"Pflanzen"}</span></div>
-    </button>`}).join("");
+    </button>`};
+  const grp=(t,arr)=>arr.length?`<div class="wsec"><div class="week-h"><h3>${t}</h3><span class="muted num">${arr.length}</span></div><div class="zones">${arr.map(card).join("")}</div></div>`:"";
+  const out=S.zones.filter(z=>!GM.isIndoor(z)), inn=S.zones.filter(z=>GM.isIndoor(z));
   return `<section class="block" style="margin-top:6px">
-    <div class="block-head"><h2>Zonen</h2><span class="muted">Orte im Garten, denen ihr Pflanzen zuordnet.</span><span class="spacer"></span>
+    <div class="block-head"><h2>Zonen</h2><span class="muted">Bereiche im Garten und Räume in der Wohnung.</span><span class="spacer"></span>
       ${me.canZones?`<button class="btn primary" data-newzone>${plus()}Neue Zone</button>`:""}</div>
-    ${!S.ready.zones&&!me.local?`<p class="muted">Lade Zonen …</p>`:S.zones.length?`<div class="zones">${cards}</div>`:
-      `<div class="empty">${glyph("Sträucher",44)}<h3>Legt eure erste Zone an</h3><p>Zum Beispiel „Vorgarten“, „Terrasse Kübel“ oder „Hecke Nord“. Lage und Art helfen später bei der Einordnung.</p>${me.canZones?`<button class="btn primary" data-newzone>${plus()}Erste Zone anlegen</button>`:`<p class="muted">Zonen anlegen dürfen Besitzer und Verwalter.</p>`}</div>`}
+    ${!S.ready.zones&&!me.local?`<p class="muted">Lade Zonen …</p>`:S.zones.length?grp("Garten",out)+grp("Wohnung",inn):
+      `<div class="empty">${glyph("Sträucher",44)}<h3>Legt eure erste Zone an</h3><p>Zum Beispiel „Vorgarten“, „Terrasse Kübel“ oder „Wohnzimmer“.</p>${me.canZones?`<button class="btn primary" data-newzone>${plus()}Erste Zone anlegen</button>`:""}</div>`}
   </section>`;
 }
 const plus=()=>`<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -1295,8 +837,8 @@ function vZone(z){
 /* Katalog */
 function vKatalog(){
   return `<section class="block" style="margin-top:6px">
-    <div class="block-head"><h2>Pflanzenkatalog</h2><span class="muted">${CATALOG.length} Gartenpflanzen mit Pflegeplan</span></div>
-    <div class="searchbar"><input type="search" id="catq" placeholder="Suchen, z. B. Hortensie oder Lavandula" value="${esc(UI.catQ)}" aria-label="Katalog durchsuchen"></div>
+    <div class="block-head"><h2>Pflanzenkatalog</h2><span class="muted">${CATALOG.length} Pflanzen für Garten und Wohnung</span></div>
+    <div class="searchbar"><input type="search" id="catq" placeholder="Suchen, z. B. Hortensie oder Monstera" value="${esc(UI.catQ)}" aria-label="Katalog durchsuchen"></div>
     <div class="filters">${["Alle",...CATS].map(c=>`<button class="fchip" data-cat="${esc(c)}" aria-pressed="${UI.catC===c}">${esc(c)}</button>`).join("")}</div>
     <div id="catlist"></div>
   </section>`;
@@ -1339,30 +881,75 @@ function vMond(){
   </section>`;
 }
 
-/* Team */
+/* Haushalt */
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;if(booted&&UI.tab==="team")render()});
+const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches}catch(e){return false}};
 function vTeam(){
-  const admin=me.role==="admin";
-  const rows=S.members.map(m=>{const self=m.email===me.email;return `<div class="member">
-    <span class="ini lg">${esc(m.email.slice(0,1).toUpperCase())}</span>
-    <div style="flex:1;min-width:0"><strong style="word-break:break-all">${esc(m.email)}</strong>${self?' <span class="muted">(du)</span>':""}
-      <div class="muted" style="font-size:13px">${m.seen?"zuletzt da "+esc(fShort(pkey(m.seen))):"noch nicht angemeldet"}</div></div>
-    ${admin&&!self?`<select class="memrole" data-mem="${esc(m.email)}" aria-label="Rolle von ${esc(m.email)}" style="width:auto">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}" ${k===m.role?"selected":""}>${r.n}</option>`).join("")}</select>
-      <button class="iconbtn" data-delmem="${esc(m.email)}" aria-label="Entfernen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>`
-      :`<span class="chip">${esc(ROLES[m.role]?.n||m.role)}</span>`}
-  </div>`}).join("");
+  const who=whoAmI();
+  const lastBy=n=>{const l=S.watering.find(x=>x.by===n);return l?`Zuletzt gegossen ${relTime(l.at)}`:"Noch nichts abgehakt"};
+  const pick=S.people.map(p=>`<button class="pbtn" data-person="${esc(p.name)}" aria-pressed="${p.name===who}"><span class="ini">${esc(p.name.slice(0,1).toUpperCase())}</span>${esc(p.name)}</button>`).join("");
+  const plist=S.people.map(p=>`<div class="member"><span class="ini lg">${esc(p.name.slice(0,1).toUpperCase())}</span><div style="flex:1;min-width:0"><strong>${esc(p.name)}</strong>${p.name===who?' <span class="muted">(dieses Handy)</span>':""}<div class="muted" style="font-size:13px">${lastBy(p.name)}</div></div>${me.canZones&&p.name!==who?`<button class="btn danger" data-delperson="${esc(p.name)}">Entfernen</button>`:""}</div>`).join("");
+  const pushTxt={
+    nokey:["","Benachrichtigungen sind noch nicht eingerichtet (Schlüssel fehlt in config.js)."],
+    unsupported:["","Dieser Browser kann keine Benachrichtigungen empfangen. Auf Android: in Chrome öffnen und als App installieren."],
+    denied:["","Benachrichtigungen sind für diese Seite blockiert. In Chrome unter Website-Einstellungen → Benachrichtigungen wieder erlauben."],
+    on:["on","Jeden Morgen gegen 7 Uhr kommt eine Nachricht auf dieses Handy, wenn etwas gegossen werden muss."],
+    off:["","Jeden Morgen gegen 7 Uhr eine Nachricht, wenn ein Bereich gegossen werden muss."],
+    unknown:["","Prüfe Status …"]}[UI.push]||["",""];
+  const pushBtns=UI.push==="on"?`<button class="btn" data-push="test">Probe anzeigen</button><button class="btn" data-push="off">Ausschalten</button>`:UI.push==="off"?`<button class="btn primary" data-push="on">Einschalten</button>`:"";
+  const inst=standalone()?`<p class="muted">Gartenmond läuft auf diesem Gerät bereits als App.</p>`:deferredInstall?`<p class="muted">Legt Gartenmond als eigene App auf den Startbildschirm, ohne App Store.</p><div class="wact"><button class="btn primary" data-install>App installieren</button></div>`:`<p class="muted">In Chrome auf Android: Menü (drei Punkte) → „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p>`;
   return `<section class="block" style="margin-top:6px">
-    <div class="block-head"><h2>Team & Rechte</h2><span class="spacer"></span><button class="btn" data-logout>Abmelden</button></div>
-    <p class="muted" style="margin:0 0 14px">Angemeldet als <strong>${esc(me.email)}</strong></p>
-    <div class="roles">${Object.entries(ROLES).map(([k,r])=>`<div class="role ${k===me.role?"mine":""}"><div class="eyebrow">${k===me.role?"Deine Rolle":"Rolle"}</div><h3>${r.n}</h3><p style="margin:0;font-size:14px" class="muted">${r.d}</p></div>`).join("")}</div>
-    <div class="block" style="margin-top:22px"><div class="block-head"><h2 style="font-size:20px">Mitglieder</h2></div><div class="members">${rows}</div></div>
-    ${admin?`<div class="block" style="margin-top:22px"><div class="block-head"><h2 style="font-size:20px">Person freischalten</h2></div>
-      <form class="form" id="mform" style="max-width:520px">
-        <div class="two"><div class="field"><label for="memail">E-Mail</label><input id="memail" type="email" required placeholder="name@beispiel.li"></div>
-        <div class="field"><label for="mrole">Rolle</label><select id="mrole">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}" ${k==="admin"?"selected":""}>${r.n}</option>`).join("")}</select></div></div>
-        <div class="hint muted" style="font-size:13px">Danach kann sich die Person mit dieser Adresse anmelden. Mit dem eingebauten Supabase-Mailversand muss sie zusätzlich im Supabase-Team sein (siehe Anleitung).</div>
-        <div class="actions"><button class="btn primary" type="submit">Freischalten</button></div>
-      </form></div>`:""}
+    <div class="block-head"><h2>Haushalt</h2><span class="spacer"></span><button class="btn" data-logout>Abmelden</button></div>
+    <div class="hgrid">
+      <div class="hcard"><div class="eyebrow">Auf diesem Handy</div><h3>Wer gießt hier?</h3><div class="people">${pick}</div><p class="muted">Wird beim Abhaken gespeichert, damit ihr seht, wer zuletzt gegossen hat.</p></div>
+      <div class="hcard"><div class="eyebrow">Benachrichtigungen</div><h3>Gieß-Erinnerung</h3>${pushTxt[0]==="on"?'<span class="status on">Aktiv auf diesem Handy</span>':""}<p class="muted">${pushTxt[1]}</p>${pushBtns?`<div class="wact">${pushBtns}</div>`:""}</div>
+      <div class="hcard"><div class="eyebrow">App</div><h3>Auf den Startbildschirm</h3>${inst}</div>
+      <div class="hcard"><div class="eyebrow">Personen</div><div class="members">${plist||'<p class="muted">Noch niemand eingetragen.</p>'}</div>
+        <form class="inline-form" id="hform"><input id="hname" type="text" maxlength="30" placeholder="Name hinzufügen" aria-label="Name hinzufügen"><button class="btn" type="submit">Hinzufügen</button></form></div>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:14px">Alle Handys nutzen ein gemeinsames Haushaltskonto. Die Personen dienen nur dazu, festzuhalten, wer gegossen hat.</p>
   </section>`;
+}
+const b64u=s=>{const p="=".repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function swReg(){if(!("serviceWorker" in navigator)) return null;try{return await navigator.serviceWorker.register("sw.js")}catch(e){return null}}
+async function refreshPush(){
+  let st="off";
+  try{
+    if(!CFG.vapidPublicKey) st="nokey";
+    else if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)) st="unsupported";
+    else if(Notification.permission==="denied") st="denied";
+    else{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();st=sub?"on":"off"}
+  }catch(e){st="unsupported"}
+  if(st!==UI.push){UI.push=st;if(booted&&UI.tab==="team")render()}
+}
+async function pushOn(){
+  const perm=await Notification.requestPermission();
+  if(perm!=="granted"){toast("Ohne Erlaubnis kann die App keine Nachrichten schicken.");await refreshPush();return}
+  const reg=(await swReg())||await navigator.serviceWorker.ready;
+  await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CFG.vapidPublicKey)});
+  const {error}=await sb.from("push_subs").upsert({endpoint:sub.endpoint,sub:sub.toJSON(),person:whoAmI()||null});
+  if(error) throw error;
+  await refreshPush();
+}
+async function pushOff(){
+  const reg=await navigator.serviceWorker.getRegistration(); const sub=reg&&await reg.pushManager.getSubscription();
+  if(sub){await sb.from("push_subs").delete().eq("endpoint",sub.endpoint);await sub.unsubscribe()}
+  toast("Benachrichtigungen aus"); await refreshPush();
+}
+async function pushTest(){
+  const reg=await navigator.serviceWorker.getRegistration();
+  if(reg) reg.showNotification("Heute gießen",{body:"Beispiel: Wohnzimmer (mit Dünger), Terrasse Kübel",icon:"icon-192.png",badge:"badge.png",tag:"probe"});
+}
+async function loadWeather(){
+  const c=LS.get("wx",null);
+  if(c&&c.d===dkey(TODAY)&&Date.now()-c.t<3*3600e3&&c.wx){S.wx=c.wx;if(booted)render();return}
+  try{const r=await fetch(GM.weatherURL);if(!r.ok) throw new Error(r.status);const wx=GM.normWx(await r.json());if(!wx) throw new Error("leer");
+    S.wx=wx;S.wxErr=false;LS.set("wx",{t:Date.now(),d:dkey(TODAY),wx})}
+  catch(e){S.wxErr=true;if(c&&c.wx) S.wx=c.wx}
+  if(booted) render();
 }
 
 /* ---------- Sheets ---------- */
@@ -1376,10 +963,10 @@ const closeBtn=`<span class="spacer"></span><button class="iconbtn" data-x aria-
 
 function zoneForm(z){
   const isNew=!z; z=z||{name:"",light:"Sonne",kind:"Beet",color:ZCOLORS[S.zones.length%5],note:""};
-  sheet(`<div class="sheet-h"><div><div class="eyebrow">${isNew?"Neue Zone":"Zone bearbeiten"}</div><h2>${isNew?"Ort im Garten":esc(z.name)}</h2></div>${closeBtn}</div>
+  sheet(`<div class="sheet-h"><div><div class="eyebrow">${isNew?"Neue Zone":"Zone bearbeiten"}</div><h2>${isNew?"Neuer Bereich":esc(z.name)}</h2></div>${closeBtn}</div>
   <form class="form" id="zform">
-    <div class="field"><label for="zname">Name</label><input id="zname" type="text" required maxlength="60" value="${esc(z.name)}" placeholder="z. B. Rosenbeet Süd"></div>
-    <div class="two"><div class="field"><label for="zkind">Art</label><select id="zkind">${["Beet","Rabatte","Kübel & Töpfe","Hecke","Rasen","Gehölz","Kräutergarten","Obstgarten","Balkon & Terrasse","Hang & Böschung"].map(o=>`<option ${o===z.kind?"selected":""}>${o}</option>`).join("")}</select></div>
+    <div class="field"><label for="zname">Name</label><input id="zname" type="text" required maxlength="60" value="${esc(z.name)}" placeholder="z. B. Rosenbeet Süd oder Wohnzimmer"></div>
+    <div class="two"><div class="field"><label for="zkind">Art</label><select id="zkind">${["Beet","Rabatte","Kübel & Töpfe","Hecke","Rasen","Gehölz","Kräutergarten","Obstgarten","Balkon & Terrasse","Hang & Böschung","Innenraum"].map(o=>`<option ${o===z.kind?"selected":""}>${o}</option>`).join("")}</select></div>
     <div class="field"><label for="zlight">Lage</label><select id="zlight">${["Sonne","Halbschatten","Schatten"].map(o=>`<option ${o===z.light?"selected":""}>${o}</option>`).join("")}</select></div></div>
     <div class="field"><label>Farbe</label><div class="swatches">${ZCOLORS.map((c,i)=>`<label style="--sw:${c}"><input type="radio" name="zcol" id="zcol${i}" value="${c}" ${c===z.color?"checked":""}><span></span></label>`).join("")}</div></div>
     <div class="field"><label for="znote">Notiz</label><textarea id="znote" maxlength="400" placeholder="Boden, Besonderheiten, z. B. lehmig, windgeschützt">${esc(z.note||"")}</textarea></div>
@@ -1397,8 +984,10 @@ function pickPlant(zoneId){
   sheet(`<div class="sheet-h"><div><div class="eyebrow">Pflanze hinzufügen</div><h2>Aus dem Katalog wählen</h2></div>${closeBtn}</div>
     <input type="search" id="pickq" placeholder="Name oder botanisch suchen" aria-label="Suchen">
     <div id="picklist" style="margin-top:10px"></div>`);
+  const zz=S.zones.find(x=>x.id===zoneId);
+  const order=GM.isIndoor(zz)?[...INDOOR_CATS,...CATS.filter(c=>!INDOOR_CATS.includes(c))]:CATS;
   const draw=()=>{const q=$("#pickq").value;const list=catFilter(q,"Alle");
-    $("#picklist").innerHTML=CATS.map(cat=>{const xs=list.filter(c=>c.c===cat);if(!xs.length)return"";return `<div class="eyebrow" style="margin:12px 0 4px">${esc(cat)}</div>${xs.map(c=>`<button class="pickrow" data-pick="${c.id}" data-pz="${esc(zoneId)}"><span class="g">${glyph(c.c,28)}</span><span><strong>${esc(c.n)}</strong><br><span class="muted" style="font-size:13px;font-style:italic">${esc(c.b)}</span></span></button>`).join("")}`}).join("")||`<p class="muted">Nichts gefunden.</p>`};
+    $("#picklist").innerHTML=order.map(cat=>{const xs=list.filter(c=>c.c===cat);if(!xs.length)return"";return `<div class="eyebrow" style="margin:12px 0 4px">${esc(cat)}</div>${xs.map(c=>`<button class="pickrow" data-pick="${c.id}" data-pz="${esc(zoneId)}"><span class="g">${glyph(c.c,28)}</span><span><strong>${esc(c.n)}</strong><br><span class="muted" style="font-size:13px;font-style:italic">${esc(c.b)}</span></span></button>`).join("")}`}).join("")||`<p class="muted">Nichts gefunden.</p>`};
   $("#pickq").addEventListener("input",draw); draw();
 }
 function plantingForm(opts){
@@ -1409,7 +998,7 @@ function plantingForm(opts){
   <form class="form" id="pform">
     <div class="two"><div class="field"><label for="pzone">Zone</label><select id="pzone">${S.zones.map(z=>`<option value="${esc(z.id)}" ${z.id===zid?"selected":""}>${esc(z.name)}</option>`).join("")}</select></div>
     <div class="field"><label for="pcount">Anzahl</label><input id="pcount" type="number" min="1" max="999" value="${p?p.count||1:1}"></div></div>
-    <div class="field"><label for="pstatus">Status</label><select id="pstatus"><option value="gepflanzt" ${!p||p.status!=="geplant"?"selected":""}>Steht schon im Garten</option><option value="geplant" ${p&&p.status==="geplant"?"selected":""}>Geplant, noch nicht gepflanzt</option></select><div class="hint">Bei „geplant“ zeigt der Plan nur das Pflanzfenster.</div></div>
+    <div class="field"><label for="pstatus">Status</label><select id="pstatus"><option value="gepflanzt" ${!p||p.status!=="geplant"?"selected":""}>Ist schon da</option><option value="geplant" ${p&&p.status==="geplant"?"selected":""}>Geplant, noch nicht gepflanzt</option></select><div class="hint">Bei „geplant“ zeigt der Plan nur das Pflanzfenster.</div></div>
     <div class="field"><label for="pnote">Sorte oder Notiz</label><input id="pnote" type="text" maxlength="120" value="${esc(p?p.note||"":"")}" placeholder="z. B. 'Gloria Dei', links vom Eingang"></div>
     <div class="actions"><button class="btn primary" type="submit">${isNew?"Hinzufügen":"Speichern"}</button>
     ${!isNew?`<span class="spacer"></span><button class="btn danger" type="button" data-delp="${esc(p.id)}">Entfernen</button>`:""}</div>
@@ -1428,8 +1017,8 @@ function info(cid){
   const mh=MONTHS.map((m,i)=>`<div class="mh ${i===TODAY.getMonth()?"cur":""}">${m.slice(0,1)}</div>`).join("");
   sheet(`<div class="sheet-h"><div class="g" style="width:56px;height:56px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);flex:none">${glyph(c.c,40)}</div><div style="min-width:0"><div class="eyebrow">${esc(c.c)}</div><h2>${esc(c.n)}</h2><div class="muted" style="font-style:italic">${esc(c.b)}</div></div>${closeBtn}</div>
   <div class="steckbrief">
-    <div class="chips" style="margin:0 0 12px"><span class="chip">${esc(c.l)}</span><span class="chip">${water(c.w)}</span><span class="chip">${esc(c.h)}</span><span class="chip"><span class="dot" style="--c:var(${EL[c.e].v})"></span>${EL[c.e].s}-Pflanze</span></div>
-    <p>${esc(c.d)}</p>
+    <div class="chips" style="margin:0 0 12px"><span class="chip">${esc(c.l)}</span><span class="chip">${water(c.w)}</span><span class="chip">${esc(c.h)}</span><span class="chip"><span class="dot" style="--c:var(${EL[c.e].v})"></span>${EL[c.e].s}-Pflanze</span>${c.iv?`<span class="chip">${DROP}etwa alle ${c.iv[0]} Tage, im Winter ${c.iv[1]}</span>`:""}</div>
+    <p>${esc(c.d)}</p>${c.iv?`<p><strong>Gießen:</strong> ${esc(c.iv[3])}</p>`:""}
     <div class="eyebrow" style="margin-top:14px">Jahresplan</div>
     <div class="yearplan"><div class="yp"><div></div>${mh}${rows}</div></div>
     <div class="eyebrow" style="margin-top:16px">Was wann zu tun ist</div>
@@ -1469,6 +1058,17 @@ document.addEventListener("click",async e=>{
     if(delArm!==b){delArm=b;b.classList.add("sure");const n=S.plantings.filter(p=>p.zoneId===d.delzone).length;b.textContent=n?`Zone und ${n} Pflanzen löschen?`:"Wirklich löschen?";return}
     if(await guard(api.del("zones",d.delzone),"Zone gelöscht")){closeSheet();UI.zone=null;render()}
     return}
+  if(d.water){const fert=d.fert==="1";b.disabled=true;await guard(api.set("watering",uid("w"),{zoneId:d.water,at:new Date().toISOString(),by:whoAmI()||null,fert}),fert?"Mit Dünger gegossen":"Gegossen");return}
+  if(d.waterall){b.disabled=true;for(const id of d.waterall.split(",")){if(!(await guard(api.set("watering",uid("w"),{zoneId:id,at:new Date().toISOString(),by:whoAmI()||null,fert:false})))) return}toast("Alle abgehakt");return}
+  if(d.unwater){await guard(api.del("watering",d.unwater),"Zurückgesetzt");return}
+  if(d.person){LS.set("person",d.person);render();toast(`Dieses Handy: ${d.person}`);if(UI.push==="on") pushOn().catch(()=>{});return}
+  if(d.delperson){
+    if(delArm!==b){delArm=b;b.classList.add("sure");b.textContent="Wirklich?";return}
+    await guard(api.del("people",d.delperson),"Entfernt");return}
+  if(d.push==="on"){b.disabled=true;try{await pushOn();toast("Benachrichtigungen an")}catch(err){console.warn(err);toast("Einschalten hat nicht geklappt.");b.disabled=false}return}
+  if(d.push==="off"){await pushOff();return}
+  if(d.push==="test"){pushTest();return}
+  if(d.install!==undefined&&deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null;render()});return}
   if(d.delp){
     if(delArm!==b){delArm=b;b.classList.add("sure");b.textContent="Wirklich entfernen?";return}
     if(await guard(api.del("plantings",d.delp),"Pflanze entfernt")) closeSheet();
@@ -1485,24 +1085,16 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sheetroot").inn
 let tt=null;
 function toast(msg){const r=$("#toastroot");r.innerHTML=`<div class="toast" role="status">${esc(msg)}</div>`;clearTimeout(tt);tt=setTimeout(()=>r.innerHTML="",2400)}
 
-/* ---------- Team-Aktionen ---------- */
+/* ---------- Haushalt-Aktionen ---------- */
 document.addEventListener("submit",async e=>{
-  if(e.target.id==="mform"){e.preventDefault();
-    const email=$("#memail").value.trim().toLowerCase(), role=$("#mrole").value;
-    if(!email) return;
-    if(await guard(api.set("members",email,{role}),"Freigeschaltet")) render();
+  if(e.target.id==="hform"){e.preventDefault();
+    const n=$("#hname").value.trim().slice(0,30); if(!n) return;
+    if(await guard(api.set("people",n,{}),`${n} hinzugefügt`)) render();
   }
-});
-document.addEventListener("change",async e=>{
-  if(e.target.classList.contains("memrole")) await guard(api.update("members",e.target.dataset.mem,{role:e.target.value}),"Rolle geändert");
 });
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.logout!==undefined){await sb.auth.signOut();location.reload()}
-  if(b.dataset.delmem){
-    if(delArm!==b){delArm=b;b.classList.add("sure");b.style.background="var(--danger)";b.style.color="var(--surface)";return}
-    await guard(api.del("members",b.dataset.delmem),"Entfernt");
-  }
   if(b.id==="mechip"){go("team")}
 });
 
@@ -1513,63 +1105,74 @@ function gate(html){
   $("#view").innerHTML=`<section class="gate">${html}</section>`;
 }
 function gateHero(){const m=moon(TODAY);return `<div class="gate-moon">${moonSVG(m,84)}</div>`}
-function showSetup(){
-  gate(`${gateHero()}<h2>Fast fertig</h2><p class="muted">In der Datei <code>config.js</code> fehlen noch die Supabase-Adresse und der Schlüssel. Die Anleitung in <code>README.md</code> zeigt, wo du beides findest.</p>`);
+function showSetup(msg){
+  gate(`${gateHero()}<h2>Fast fertig</h2><p class="muted">${esc(msg||"In der Datei config.js fehlen noch die Supabase-Adresse und der Schlüssel. Die Anleitung in README.md zeigt, wo du beides findest.")}</p>`);
 }
 function showLogin(msg){
   gate(`${gateHero()}<div class="eyebrow">${esc(fLong(TODAY))}</div><h2>Willkommen im Garten</h2>
-  <p class="muted">Gib deine E-Mail-Adresse ein. Du bekommst einen Login-Link und einen 6-stelligen Code.</p>
-  <form class="form" id="lform"><div class="field"><label for="lemail">E-Mail</label><input id="lemail" type="email" required autocomplete="email" value="${esc(LS.get("email",""))}"></div>
-  <button class="btn primary" type="submit">Login-Link senden</button></form>
+  <p class="muted">Gib das Haushalts-Passwort ein. Danach bleibt dieses Handy angemeldet.</p>
+  <form class="form" id="lform"><input type="email" name="username" autocomplete="username" value="${esc(CFG.household)}" readonly hidden>
+  <div class="field"><label for="lpw">Haushalts-Passwort</label><input id="lpw" type="password" required autocomplete="current-password"></div>
+  <button class="btn primary" type="submit">Anmelden</button></form>
   ${msg?`<p class="gate-msg">${esc(msg)}</p>`:""}`);
   $("#lform").addEventListener("submit",async e=>{e.preventDefault();
-    const email=$("#lemail").value.trim().toLowerCase(); if(!email) return; LS.set("email",email);
-    const btn=e.target.querySelector("button"); btn.disabled=true; btn.textContent="Wird gesendet …";
-    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
-    if(error){showLogin(/rate|seconds/i.test(error.message)?"Zu viele Versuche. Warte ein paar Minuten und versuche es dann nochmal.":/not authorized|authorized/i.test(error.message)?"Diese Adresse darf noch keine Mails von Supabase bekommen. Lade sie im Supabase-Team ein oder richte einen eigenen Mailversand ein (siehe Anleitung).":"Senden hat nicht geklappt: "+error.message);return}
-    showCode(email);
-  });
-}
-function showCode(email){
-  gate(`${gateHero()}<h2>Schau in dein Postfach</h2>
-  <p class="muted">Wir haben eine Mail an <strong>${esc(email)}</strong> geschickt. Tippe auf den Link oder gib hier den Code aus der Mail ein. Der Code ist praktisch, wenn du die App vom Home-Bildschirm aus nutzt.</p>
-  <form class="form" id="cform"><div class="field"><label for="lcode">Code</label><input id="lcode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></div>
-  <div class="actions"><button class="btn primary" type="submit">Anmelden</button><button class="btn" type="button" id="lback">Andere Adresse</button></div></form>`);
-  $("#lback").addEventListener("click",()=>showLogin());
-  $("#cform").addEventListener("submit",async e=>{e.preventDefault();
-    const token=$("#lcode").value.replace(/\s/g,""); if(!token) return;
-    const {data,error}=await sb.auth.verifyOtp({email,token,type:"email"});
-    if(error){toast("Code stimmt nicht oder ist abgelaufen.");return}
+    const pw=$("#lpw").value; if(!pw) return;
+    const btn=e.target.querySelector("button"); btn.disabled=true; btn.textContent="Melde an …";
+    const {data,error}=await sb.auth.signInWithPassword({email:CFG.household,password:pw});
+    if(error){showLogin(/invalid/i.test(error.message)?"Das Passwort stimmt nicht.":/rate|many|seconds/i.test(error.message)?"Zu viele Versuche. Warte ein paar Minuten und versuche es dann nochmal.":"Anmelden hat nicht geklappt: "+error.message);return}
     if(data.session) boot(data.session);
   });
 }
-function showNoAccess(){
-  gate(`${gateHero()}<h2>Noch nicht freigeschaltet</h2><p class="muted">Du bist als <strong>${esc(me.email)}</strong> angemeldet, aber diese Adresse steht noch nicht in der Mitgliederliste. Bitte den Verwalter, dich unter „Team“ freizuschalten.</p><button class="btn" data-logout>Abmelden</button>`);
+function showWho(){
+  const list=S.people.map(p=>`<button class="pbtn" data-who="${esc(p.name)}"><span class="ini">${esc(p.name.slice(0,1).toUpperCase())}</span>${esc(p.name)}</button>`).join("");
+  gate(`${gateHero()}<h2>Wer bist du?</h2><p class="muted">Damit die App weiß, wer gegossen hat. Sie fragt das nur einmal pro Handy.</p>
+    ${list?`<div class="people">${list}</div>`:""}
+    <form class="form" id="wform"><div class="field"><label for="wname">${list?"Oder neu anlegen":"Dein Vorname"}</label><input id="wname" type="text" maxlength="30" autocomplete="given-name" placeholder="z. B. Elias"></div>
+    <button class="btn ${list?"":"primary"}" type="submit">Weiter</button></form>`);
+  document.querySelectorAll("[data-who]").forEach(x=>x.addEventListener("click",()=>{LS.set("person",x.dataset.who);start()}));
+  $("#wform").addEventListener("submit",async e=>{e.preventDefault();
+    const n=$("#wname").value.trim().slice(0,30); if(!n) return;
+    const {error}=await sb.from("people").upsert({name:n});
+    if(error){toast("Speichern hat nicht geklappt.");return}
+    await load("people"); LS.set("person",n); start();
+  });
 }
-let channel=null;
+function showNoAccess(){
+  gate(`${gateHero()}<h2>Noch nicht freigeschaltet</h2><p class="muted">Das Konto <strong>${esc(me.email)}</strong> steht noch nicht in der Mitgliederliste. Führe das SQL-Update aus der Anleitung in Supabase aus und lade die Seite danach neu.</p><button class="btn" data-logout>Abmelden</button>`);
+}
+let channel=null, booting=false;
 async function boot(session){
-  if(booted) return;
+  if(booted||booting) return; booting=true;
   me.email=(session.user.email||"").toLowerCase(); me.id=session.user.id;
-  try{if(/access_token|error_description/.test(location.hash)) history.replaceState(null,"",location.pathname)}catch(e){}
   const {data:mrow}=await sb.from("members").select("*").eq("email",me.email).maybeSingle();
-  if(!mrow){showNoAccess();return}
+  if(!mrow){booting=false;showNoAccess();return}
   me.role=mrow.role; me.canZones=me.role==="admin"; me.canPlants=me.role!=="read";
-  booted=true; document.body.classList.remove("gated");
-  render();
   await loadAll();
-  sb.rpc("touch_me").then(()=>{},()=>{});
+  if(!whoAmI()){showWho();return}
+  start();
+}
+function start(){
+  if(booted) return; booted=true; document.body.classList.remove("gated");
+  render();
+  loadWeather();
+  swReg().then(refreshPush);
   channel=sb.channel("garten");
-  for(const t of ["zones","plantings","done","members"]) channel.on("postgres_changes",{event:"*",schema:"public",table:t},()=>load(t));
+  for(const t of ["zones","plantings","done","members","watering","people"]) channel.on("postgres_changes",{event:"*",schema:"public",table:t},()=>load(t));
   channel.subscribe();
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible") loadAll()});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState!=="visible") return;
+    if(dkey(sod(new Date()))!==dkey(TODAY)){location.reload();return}
+    loadAll(); loadWeather();
+  });
 }
 (async()=>{
-  const t=LS.get("tab","plan"); if(TABS.some(x=>x[0]===t)) UI.tab=t;
-  const cfg=window.GARTENMOND_CONFIG||{};
+  const h=(location.hash||"").slice(1), t=TABS.some(x=>x[0]===h)?h:LS.get("tab","giessen");
+  if(TABS.some(x=>x[0]===t)) UI.tab=t;
   if(!window.supabase){gate(`${gateHero()}<h2>Keine Verbindung</h2><p class="muted">Die App konnte nicht laden. Prüfe deine Internetverbindung und lade die Seite neu.</p>`);return}
-  if(!cfg.url||!cfg.key||/DEIN/.test(cfg.url+cfg.key)){showSetup();return}
-  sb=supabase.createClient(cfg.url,cfg.key,{auth:{flowType:"implicit",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  sb.auth.onAuthStateChange((ev,session)=>{if(session&&!booted&&(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")) boot(session)});
+  if(!CFG.url||!CFG.key||/DEIN/.test(CFG.url+CFG.key)){showSetup();return}
+  if(!CFG.household){showSetup("In config.js fehlt die Adresse des Haushaltskontos (household).");return}
+  sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  sb.auth.onAuthStateChange((ev,session)=>{if(session&&!booted&&ev==="SIGNED_IN") boot(session)});
   const {data}=await sb.auth.getSession();
   if(data.session) boot(data.session); else showLogin();
 })();

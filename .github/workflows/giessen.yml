@@ -1,0 +1,56 @@
+name: Gieß-Erinnerung
+
+on:
+  schedule:
+    # 05:40 UTC = 06:40 Uhr im Winter, 07:40 Uhr im Sommer (GitHub startet oft einige Minuten später)
+    - cron: "40 5 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Testnachricht schicken, auch wenn nichts fällig ist"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: giessen
+  cancel-in-progress: false
+
+jobs:
+  erinnern:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: web-push installieren
+        run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+
+      - name: Supabase wachhalten und Gießplan prüfen
+        run: node scripts/notify.mjs
+        env:
+          TZ: Europe/Zurich
+          TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+
+      # GitHub schaltet Zeitpläne nach 60 Tagen ohne Änderung im Repository ab.
+      # Ein leerer Commit alle 45 Tage verhindert das.
+      - name: Zeitplan aktiv halten
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 45 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Zeitplan aktiv halten"
+            git push
+          fi

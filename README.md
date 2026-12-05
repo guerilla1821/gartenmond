@@ -1,92 +1,74 @@
-# Gartenmond auf GitHub Pages
+# Gartenmond
 
-Pflegeplan für euren Garten nach Jahreszeit und Mondkalender. Die App läuft als statische Seite auf GitHub Pages, Daten und Login liegen bei Supabase (kostenlose Stufe reicht).
+Gieß- und Pflegeplan für Garten und Zimmerpflanzen, für zwei Personen im gleichen Haushalt.
+Läuft als Web-App auf GitHub Pages (auf Android als App installierbar), Daten liegen bei Supabase.
 
-Dauer der Einrichtung: etwa 30 Minuten.
+App: https://guerilla1821.github.io/gartenmond/
+
+## Was die App kann
+
+- **Gießen:** Für jeden Bereich steht, ob heute gegossen werden muss. Wer gegossen hat, hakt ab; das andere Handy sieht es sofort.
+  - Draußen rechnet der Plan mit dem Wetter in Eschen (Open-Meteo): Verdunstung minus Regen seit dem letzten Gießen. Kündigt sich Regen an, darf es warten. Beete und Rasen haben von November bis März Winterruhe.
+  - Drinnen gilt pro Pflanze ein Rhythmus, im Winter länger. Von März bis September schlägt die App vor, wann Dünger ins Gießwasser gehört.
+- **Plan:** Rückschnitt, Düngen, Umtopfen usw. nach Jahreszeit und Mondkalender.
+- **Zonen:** Bereiche im Garten und Räume in der Wohnung.
+- **Katalog:** über 200 Garten- und Zimmerpflanzen.
+- **Erinnerung:** Jeden Morgen gegen 7 Uhr eine Push-Nachricht aufs Handy, wenn etwas fällig ist.
 
 ## Dateien
 
 | Datei | Zweck |
 |---|---|
 | `index.html` | die App |
-| `config.js` | Supabase-Adresse und öffentlicher Schlüssel (musst du ausfüllen) |
-| `supabase-setup.sql` | legt Tabellen, Zugriffsregeln und dich als Verwalter an |
-| `manifest.webmanifest`, `icon*.png`, `icon.svg` | App-Symbol für den Home-Bildschirm |
+| `core.js` | Pflanzenkatalog und Gießlogik (App und täglicher Job nutzen dieselbe Datei) |
+| `config.js` | Supabase-Adresse, öffentliche Schlüssel, Haushaltskonto |
+| `sw.js` | Service Worker für Push-Nachrichten |
+| `scripts/notify.mjs` | täglicher Job: Supabase wachhalten, Gießplan prüfen, Nachricht schicken |
+| `.github/workflows/giessen.yml` | Zeitplan für den täglichen Job |
+| `supabase-setup.sql` | Grundeinrichtung der Datenbank (einmalig, schon erledigt) |
+| `supabase-update-giessplan.sql` | Update für Haushalt, Gießplan, Räume und Push |
 
-## 1. Supabase-Projekt anlegen
+## Einrichtung des Gießplans (einmalig)
 
-1. Auf [supabase.com](https://supabase.com) anmelden und **New project** wählen.
-2. Name z. B. `gartenmond`, Region **Frankfurt** oder **Zürich**, ein Datenbank-Passwort vergeben (brauchst du später nicht).
-3. Warten, bis das Projekt bereit ist.
+### 1. Datenbank aktualisieren
+Supabase → **SQL Editor** → Inhalt von `supabase-update-giessplan.sql` einfügen → **Run**.
+Die Warnung zu „destructive operations“ betrifft nur das Ersetzen von Zugriffsregeln. Es werden keine Daten gelöscht.
 
-## 2. Datenbank einrichten
+### 2. Haushaltskonto anlegen
+Supabase → **Authentication → Users → Add user → Create new user**
+- E-Mail: `fbatliner+garten@hotmail.com` (muss mit `household` in `config.js` übereinstimmen)
+- Passwort: ein gemeinsames Haushalts-Passwort, mindestens 10 Zeichen
+- **Auto Confirm User** anhaken
 
-1. Links **SQL Editor** öffnen, **New query**.
-2. Den Inhalt von `supabase-setup.sql` einfügen.
-3. In der **letzten Zeile** `DEINE-EMAIL@example.com` durch deine eigene Adresse ersetzen.
-4. **Run** klicken. Es sollte „Success“ erscheinen.
+Es wird keine Mail verschickt. Die Adresse ist nur der Benutzername.
 
-## 3. Login per E-Mail einstellen
+Empfohlen: **Authentication → Sign In / Providers → „Allow new users to sign up“ ausschalten**, damit niemand sonst Konten anlegen kann.
 
-**Authentication → URL Configuration**
+### 3. Schlüssel für den täglichen Job hinterlegen
+GitHub → Repository **gartenmond** → **Settings → Secrets and variables → Actions → New repository secret**
 
-- **Site URL:** `https://guerilla1821.github.io/gartenmond/`
-- Unter **Redirect URLs** dieselbe Adresse noch einmal hinzufügen.
+| Name | Wert |
+|---|---|
+| `SUPABASE_SECRET_KEY` | Supabase → **Project Settings → API Keys** → Secret key (`sb_secret_…`) |
+| `VAPID_PRIVATE_KEY` | privater Push-Schlüssel (steht im Chat mit Claude, gehört nur hierhin) |
 
-**Authentication → Emails → Magic Link** (Vorlage anpassen, damit auch ein Code mitkommt):
+Der Secret key darf nie in `config.js` oder sonst in eine Datei im Repository.
 
-```html
-<h2>Anmelden bei Gartenmond</h2>
-<p><a href="{{ .ConfirmationURL }}">Hier tippen, um dich anzumelden</a></p>
-<p>Oder diesen Code in der App eingeben: <strong>{{ .Token }}</strong></p>
-```
+### 4. Job testen
+GitHub → **Actions → Gieß-Erinnerung → Run workflow** (mit „Testnachricht“ angehakt).
+Im Protokoll steht für jeden Bereich, ob er fällig ist, und an wie viele Handys die Nachricht ging.
 
-Den Code braucht ihr vor allem auf dem iPhone: Eine App, die auf dem Home-Bildschirm liegt, teilt ihre Anmeldung nicht mit Safari. Der Link öffnet sich dort in Safari, der Code funktioniert direkt in der App.
+### 5. Auf jedem Handy
+1. `https://guerilla1821.github.io/gartenmond/` in Chrome öffnen.
+2. Haushalts-Passwort eingeben, eigenen Namen wählen oder anlegen.
+3. **Haushalt → Gieß-Erinnerung → Einschalten**, Benachrichtigungen erlauben.
+4. **Haushalt → App installieren** (oder Chrome-Menü → „App installieren“).
 
-## 4. Zweite Person zulassen
+## Wachhalten
+Kostenlose Supabase-Projekte werden nach etwa 7 Tagen ohne Zugriff pausiert. Der tägliche Job fragt die Datenbank jeden Morgen ab und verhindert das, auch ohne hinterlegte Schlüssel.
+GitHub schaltet Zeitpläne nach 60 Tagen ohne Änderung im Repository ab. Der Job legt deshalb alle 45 Tage einen leeren Commit an.
 
-Der eingebaute Mailversand von Supabase schickt Mails **nur an Mitglieder eures Supabase-Teams** und höchstens etwa **2 pro Stunde**.
+Falls das Projekt trotzdem pausiert: Supabase-Dashboard öffnen → **Restore project**. Die Daten bleiben erhalten.
 
-- Einfachster Weg: Im Supabase-Dashboard oben links die Organisation wählen, **Team → Invite**, ihre E-Mail eintragen. Sie muss die Einladung annehmen.
-- Alternative: Unter **Authentication → Emails → SMTP Settings** einen eigenen Mailversand eintragen (z. B. Brevo oder Resend, beide haben Gratis-Stufen). Dann gilt die Team-Einschränkung nicht.
-
-Danach in der App unter **Team → Person freischalten** ihre Adresse mit der gewünschten Rolle eintragen.
-
-Rollen:
-
-- **Verwalter:** alles, auch Zonen und Mitglieder
-- **Gärtner:** Pflanzen und Aufgaben, Zonen nur ansehen
-- **Gast:** nur lesen
-
-Die Regeln gelten in der Datenbank selbst, nicht nur in der Oberfläche.
-
-## 5. `config.js` ausfüllen
-
-Im Dashboard **Project Settings → API** (bzw. **API Keys**):
-
-- **Project URL** bei `url` eintragen
-- **anon public** oder **publishable** Key bei `key` eintragen
-
-Dieser Schlüssel ist für die Öffentlichkeit gedacht und darf auf GitHub liegen. **Nie** den `service_role`- oder `secret`-Schlüssel verwenden.
-
-## 6. Auf GitHub Pages veröffentlichen
-
-1. Auf GitHub **New repository**, Name `gartenmond`, Sichtbarkeit **Public** (GitHub Pages ist im Gratis-Konto nur für öffentliche Repositories verfügbar; eure Gartendaten liegen trotzdem geschützt in Supabase).
-2. **Add file → Upload files**, alle Dateien aus diesem Ordner hineinziehen, **Commit changes**.
-3. **Settings → Pages:** Source „Deploy from a branch“, Branch `main`, Ordner `/ (root)`, **Save**.
-4. Nach ein bis zwei Minuten läuft die App unter `https://guerilla1821.github.io/gartenmond/`.
-
-Heißt das Repository anders, passe die Adresse in Schritt 3 entsprechend an.
-
-## 7. Aufs Handy legen
-
-- **iPhone:** Adresse in Safari öffnen → Teilen → **Zum Home-Bildschirm**. In der App mit Code anmelden.
-- **Android:** In Chrome öffnen → Menü → **App installieren** bzw. **Zum Startbildschirm hinzufügen**.
-
-Die Anmeldung bleibt gespeichert, ihr müsst euch normalerweise nur einmal pro Gerät anmelden.
-
-## Gut zu wissen
-
-- **Pausierung:** Kostenlose Supabase-Projekte werden nach etwa einer Woche ohne Nutzung pausiert. Die Daten bleiben erhalten. In der App erscheint dann ein Verbindungsfehler; im Supabase-Dashboard genügt ein Klick auf **Restore project**.
-- **Änderungen:** Nach jeder Änderung an den Dateien auf GitHub ist die neue Version nach ein bis zwei Minuten online. Auf dem Handy ggf. die App einmal schließen und neu öffnen.
-- **Mondberechnung** läuft komplett im Browser, ohne externe Dienste.
+## Änderungen
+Nach jeder Änderung auf GitHub ist die neue Version nach ein bis zwei Minuten online. Auf dem Handy die App einmal schließen und neu öffnen.
